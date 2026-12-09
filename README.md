@@ -24,3 +24,5 @@ Full notes: `The 8th Airforce\README - The 8th Airforce.txt`. Credits: `NOTICE.t
 1.6.3: updated for the IL-2 game update of 25 Nov 2026 (build 20261124): GB Mod Loader 1.6.0, jhfm and planeint rebuilt.
 
 1.6.4: sound rework for the IL-2 game update of 25 Nov 2026 (bank rebuilt on the new stock bank; VSM Sound Mod v7.5 sounds, credited).
+
+1.6.5: updated for the IL-2 game update of 9 Dec 2026 (build 20261204): GB Mod Loader 1.6.0, jhfm and planeint moved to the new build.

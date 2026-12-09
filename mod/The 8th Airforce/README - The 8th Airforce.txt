@@ -1,4 +1,4 @@
-The 8th Airforce 1.6.4 - B-17E squadron for the Normandy and Bodenplatte careers
+The 8th Airforce 1.6.5 - B-17E squadron for the Normandy and Bodenplatte careers
 =======================================================================================
 
 PRIVATE BUILD. The B-17E exterior, cockpit, turret guns, crew seating and skins are the Jungle Hawks WT build
@@ -27,6 +27,8 @@ WHAT IT DOES
   stock bank (all 1913 game events resolve), B-17E VSM engine sounds kept, VSM gun rounds layered on every gun,
   cockpit nose/gunner positions with a breech clack, VSM layer under bombs and hits. Sounds from VSM Sound Mod v7.5
   (open source, used with credit; see CREDITS - VSM sounds.txt).
+  1.6.5: updated for the IL-2 game update of 9 Dec 2026 (game build 20261204): GB Mod Loader 1.6.0 build guard,
+  jhfm and planeint moved to the new build. Flight model and sounds unchanged (the update did not change the sound banks).
 - Adds the PLAYER squadron "324th Bombardment Squadron" (id 103801, country USA) to two careers
   (1.6: selectable in the career squadron list; it also flies as AI in other pilots' missions):
   Normandy (scg 22):    West Malling 15.04.1944 - 21.07.1944, Ibsley 22.07.1944 - 22.08.1944
@@ -58,7 +60,7 @@ WHAT IT DOES
 REQUIREMENTS
 - IL-2 Great Battles with Battle of Normandy and/or Battle of Bodenplatte, and the Pe-2 ser.35 (Battle of
   Moscow aircraft). To fly the squadron in a career you must own the Pe-2 ser.35.
-- JSGME. The pack carries GB Mod Loader 1.6.0 (bin\game\winmm.dll + GBML.dll, for game build 20261124) with two plugins:
+- JSGME. The pack carries GB Mod Loader 1.6.0 (bin\game\winmm.dll + GBML.dll, for game build 20261204) with two plugins:
   planeint (mode=uniform: modified plane scripts, single player) and jhfm (B-17E figures only; every other
   aircraft keeps its stock flight model).
 
