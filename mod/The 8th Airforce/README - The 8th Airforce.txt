@@ -1,4 +1,4 @@
-The 8th Airforce 1.6.6 - B-17E squadron for the Normandy and Bodenplatte careers
+The 8th Airforce 1.6.7 - B-17E squadron for the Normandy and Bodenplatte careers
 =======================================================================================
 
 PRIVATE BUILD. The B-17E exterior, cockpit, turret guns, crew seating and skins are the Jungle Hawks WT build
@@ -31,6 +31,9 @@ WHAT IT DOES
   jhfm and planeint moved to the new build. Flight model and sounds unchanged (the update did not change the sound banks).
   1.6.6: fixes the crash at mission start on game build 20261204: planeint's hook jumped to the wrong
   address in 1.6.5. Only planeint.dll changed.
+  1.6.7: B-17 break-off parts fixed: the B-17 meshes are the current Jungle Hawks meshes (each part throws
+  only its own panels; before, cowls and engine parts came off with every damaged part). B-17 default and
+  324th BS skins rebuilt at full resolution (they were 512 px skins scaled up).
 - Adds the PLAYER squadron "324th Bombardment Squadron" (id 103801, country USA) to two careers
   (1.6: selectable in the career squadron list; it also flies as AI in other pilots' missions):
   Normandy (scg 22):    West Malling 15.04.1944 - 21.07.1944, Ibsley 22.07.1944 - 22.08.1944

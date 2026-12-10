@@ -28,3 +28,5 @@ Full notes: `The 8th Airforce\README - The 8th Airforce.txt`. Credits: `NOTICE.t
 1.6.5: updated for the IL-2 game update of 9 Dec 2026 (build 20261204): GB Mod Loader 1.6.0, jhfm and planeint moved to the new build.
 
 1.6.6: fixes the crash at mission start on game build 20261204 (planeint hook jumped to the wrong address in 1.6.5).
+
+1.6.7: B-17 break-off parts fixed (current Jungle Hawks B-17 meshes: each part throws only its own panels; before, cowls and engine parts came off with every damaged part). B-17 default and 324th BS skins rebuilt at full resolution.
