@@ -1,0 +1,73 @@
+Class_name = "CVehicleTurret"
+object_name = "VehicleTurret"
+// Зенитная пушка Flak 38-39
+
+[attach=0]
+	position= 0.0, 0.0, 0
+	object = "LuaScripts/WorldObjects/Bots/botAAAgunnerantiairflaksim.txt"
+[end]
+
+PitchPoint = -0.695,1.699,0.0
+
+AngleYawMin      = -180.0
+AngleYawMax      = 180.0
+AnglePitchMin    = -3.0
+AnglePitchMax    = 85.0
+AnglePitchDef    = 30
+YawArgNum        = 221
+PitchArgNum      = 241
+YawArgMin        = 0.0
+YawArgMax        = 1.0
+PitchArgMin      = 0.0
+PitchArgMax      = 1.0
+
+YawAngularSpeed    = 5.0
+PitchAngularSpeed  = 5.0
+
+FireArgumentNum = 64100
+AttackAnimationArgNum = 61
+NumOfAnimations = 3
+
+FireAnimationTime = 0.4
+AttackAnimationTime = 0.4
+
+MuzzleDisplacement = 6.168,0.263,0
+
+AIStartAimErrModifier = 5.0		//Modifier for AI initial bracketing aim error (reduced twice with each shot)
+
+AIAimDelayModifier = 0.25		//Modifier for AI delay before start to aim to a new target at 1000m range
+
+AttackDistance   = 17500.0		//AI max aim distance versus ground point (test by 45° shot)
+AttackDistanceTrgGnd = 5000.0		//AI max aim distance versus ground target
+AttackDistanceTrgAir = 11277.6		//AI max aim distance versus air target (test by 45° shot - range for 10° elevation aim) or limited by max fuse distance
+
+[bullet=1]
+	BulletScript = "LuaScripts/WorldObjects/Ballistics/AmmunitionForNPC/NPC_SHELL_GER_105_HE.txt"
+	TargetingScript = "LuaScripts/WorldObjects/Ballistics/AmmunitionForNPC/NPC_SHELL_GER_105_HE.bin"
+	ExplosionScript = ""
+	BulletsCount = 5000
+	StartBulletSpeed = 880.0
+	RealPhysicBullet = false //
+	PriorityArmorMin = 0.0
+	PriorityArmorMax = 20.0
+[end]
+
+[bullet=2]
+	BulletScript = "LuaScripts/WorldObjects/Ballistics/AmmunitionForNPC/NPC_SHELL_GER_105_CV.txt"
+	TargetingScript = "LuaScripts/WorldObjects/Ballistics/AmmunitionForNPC/NPC_SHELL_GER_105_CV.bin"
+	ExplosionScript = ""
+	BulletsCount = 5000
+	StartBulletSpeed = 860.0
+	RealPhysicBullet = false
+	PriorityArmorMin = 20.0
+	PriorityArmorMax = 1000.0
+[end]
+
+VisibleTraceNum = 1
+
+NumBulletsInQueue = 5000
+QueueRechargeTime = 5.0
+BulletRechargeTime = 1
+
+NeedFuse = true
+minInputFuse = 1.3

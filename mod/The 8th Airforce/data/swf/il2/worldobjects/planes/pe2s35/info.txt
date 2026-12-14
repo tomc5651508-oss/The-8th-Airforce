@@ -10,7 +10,7 @@
 &isRecon=0
 &isHydroplane=0
 
-&countriesId=101
+&countriesId=103
 &units=metric
 
 &cruiseSpeed=370
@@ -26,9 +26,9 @@ id,	entityId,			group|
 
 &paintSchemes=
 unlockId,	id,				country,	denyTaccode|
-1,	pe2s35/JH_B17E_Late_WT.dds,	101|
-2,	pe2s35/JH_B17E_41-2504_WT.dds,	101,	1|
-3,	pe2s35/JH_B17E_WT_Original.dds,	101|
+1,	pe2s35/JH_B17E_Late_WT.dds,	103|
+2,	pe2s35/JH_B17E_41-2504_WT.dds,	103,	1|
+3,	pe2s35/JH_B17E_WT_Original.dds,	103|
 
 &stations=
 id,

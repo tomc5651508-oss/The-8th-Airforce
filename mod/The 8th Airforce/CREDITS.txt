@@ -9,3 +9,4 @@ CREDITS - The 8th Airforce
   Eduardo Garcia, Ben Bastian, Shane Gavin).
 - GB Mod Loader 1.6.0 and the planeint plugin base (scriptcrc): Dusty. Redistributed with Dusty's permission.
 - jhfm (fork of Dusty's fmfix), crew seating, career squadron: Pingu / Jungle Hawks.
+- AAA/flak gunner AI and heavy AA gun settings: portions of Stonehouse's AAA mod, used with permission (as in Pingu's Jungle Hawks).

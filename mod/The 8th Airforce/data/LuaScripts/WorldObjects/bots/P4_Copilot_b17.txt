@@ -30,7 +30,6 @@ ScarfPhaseArg=12
 
 ProtectiveGlassesOnEyesArg=24
 OxygenMaskOnFaceArg=25
-ArmorArg=26
 
 energyloss="",true,0.1,10000 // Потеря энергии пули при попадании, true - проверка на входе и выходе в колижн-бокс, первое эквивалентная броня на входе и выходе, второе джоулей на каждый метр пути внутри колижена
 energyloss="armor1",true,5,1	//Бронежилет перед

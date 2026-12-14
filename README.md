@@ -36,3 +36,5 @@ Full notes: `The 8th Airforce\README - The 8th Airforce.txt`. Credits: `NOTICE.t
 1.6.9: B-17 wing break-off cuts straight with closed ends and the engines stay on the inner wing; pale patches through damage holes fixed.
 
 1.6.10: B-17 torn wing, tailplane and rear fuselage breaks (bent struts, wiring, burnt and bare-metal lips); large loose parts after a break fixed (small strut pieces can still float close to a break at near range); server gbml.ini enabled=1 for dedicated hosts.
+
+1.6.11: B-17 inner parts (ribs, wiring, bomb bay, engines, crew equipment) stay visible in damage holes; small floating strut bits removed; crew speak English (the B-17 belongs to USA); nose art shows for every tactical code; pilot, copilot and nose crew wear the officer cap; dense flak; raid AI (bomber box, escorts, fighter passes); up to 10 aircraft per flight in Quick Mission; 8th Airforce marker HUD. Do not enable Pingu's Better BoX AI 2 (vanilla) together with The 8th Airforce: 1.6.11 includes its own AI.

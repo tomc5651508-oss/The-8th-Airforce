@@ -1,4 +1,4 @@
-The 8th Airforce 1.6.10 - B-17E squadron for the Normandy and Bodenplatte careers
+The 8th Airforce 1.6.11 - B-17E squadron for the Normandy and Bodenplatte careers
 =======================================================================================
 
 PRIVATE BUILD. The B-17E exterior, cockpit, turret guns, crew seating and skins are the Jungle Hawks WT build
@@ -42,6 +42,26 @@ WHAT IT DOES
   1.6.10: B-17 torn wing, tailplane and rear fuselage breaks (bent struts, wiring, burnt and bare-metal lips);
   large loose parts after a break fixed (small strut pieces can still float close to a break at near range);
   server gbml.ini enabled=1 for dedicated hosts.
+  1.6.11: raid AI (Better BoX AI now in this pack; settings in bin\game\gbml\bbai.ini [Raid]):
+  - AI bombers fly the combat box of B-17 Flying Fortress: The Mighty 8th; the AI leader holds 210-235 km/h
+    indicated so the box stays together. If you lead, fly about 235 km/h indicated.
+  - Escort fighters fly high cover, flank and ahead stations, engage fighters near the bombers and return.
+  - German fighters attack bombers in fast passes; in missions from 1 February 1945 a quarter of them
+    ram a bomber after their first pass.
+  - Fw 190s are no longer named Zero in the markers (Jungle Hawks was detected by mistake).
+  1.6.11: Quick Mission Builder: up to 10 aircraft per flight (dogfight page, all four flights, all stock maps).
+  Runway starts place at most 6 friendly aircraft per flight; air starts place all 10.
+  1.6.11: 8th Airforce marker HUD (new plugin gbml\eighthhud.dll, settings in gbml\eighthhud.ini):
+  - The Pe-2 ser.35 slot is called B-17E; every other plane has the game's own name. Friend and enemy markers have
+    the game's own colours.
+  - B-17 markers show the place in the combat box (B-17E Lead 1, High 4, Low 2), friendly ones coloured by squadron:
+    lead white, high blue, low orange. A small plan of the nearest friendly box is drawn at the right of the screen
+    (plan = 0 turns it off). It uses the game's markers: with markers off nothing is shown.
+  1.6.11: B-17 damage: inner parts (ribs, wiring, bomb bay, engines, crew equipment, dark inner skin) stay visible after a hit. Before,
+  the game removed them as soon as that part was damaged. Small floating strut pieces near the breaks removed.
+  1.6.11: crew speak English: the B-17E belongs to USA in the menus and in missions (was Soviet Union).
+  1.6.11: nose art shows for every tactical code (before, only with a picture character as the 4th character).
+  1.6.11: pilot, copilot and nose crew wear the officer cap. Dense flak for the anti-aircraft guns (see CREDITS.txt).
 - Adds the PLAYER squadron "324th Bombardment Squadron" (id 103801, country USA) to two careers
   (1.6: selectable in the career squadron list; it also flies as AI in other pilots' missions):
   Normandy (scg 22):    West Malling 15.04.1944 - 21.07.1944, Ibsley 22.07.1944 - 22.08.1944
@@ -57,8 +77,8 @@ WHAT IT DOES
   starter and engine-damage events (data\Audio\MasterBank.bank = stock 20 May 2026 bank + those clones;
   every stock event unchanged).
 - Nose art: 22 pictures from B-17 Flying Fortress: The Mighty 8th Redux, as tactical-code character 4 on both
-  nose sides. Tail code = characters 1-3 (squadron code DF + aircraft letter). In the hangar, pick the 4th
-  tactical-code character to choose the nose art, '*' = none. Each 324th BS aircraft in the careers carries
+  nose sides. Tail code = characters 1-3 (squadron code DF + aircraft letter). The 4th character chooses the nose art;
+  letters, digits and blank also show one of the 22 pictures. Each 324th BS aircraft in the careers carries
   its own nose art. Pictures by character:
   ! All American   # Baby Boomer   $ Big Bad Wulf   % Blonde Bombshell   & Bomb Girl   ' Feather Merchant
   ( Froggy   ) Hatchet Hannah   + Hellzapoppin   . Maximum Effort   / Mighty Mouse   : Old Mother B
@@ -73,9 +93,9 @@ WHAT IT DOES
 REQUIREMENTS
 - IL-2 Great Battles with Battle of Normandy and/or Battle of Bodenplatte, and the Pe-2 ser.35 (Battle of
   Moscow aircraft). To fly the squadron in a career you must own the Pe-2 ser.35.
-- JSGME. The pack carries GB Mod Loader 1.6.0 (bin\game\winmm.dll + GBML.dll, for game build 20261204) with two plugins:
+- JSGME. The pack carries GB Mod Loader 1.6.0 (bin\game\winmm.dll + GBML.dll, for game build 20261204) with four plugins:
   planeint (mode=uniform: modified plane scripts, single player) and jhfm (B-17E figures only; every other
-  aircraft keeps its stock flight model).
+  aircraft keeps its stock flight model), bbai (flight AI) and eighthhud (markers).
 
 INSTALL
 1. Copy the folder "The 8th Airforce" into <IL-2>\MODS.
@@ -88,6 +108,10 @@ DO NOT COMBINE WITH
 - Jungle Hawks (any version): both packs write bin\game\gbml.ini, the Pe-2 ser.35 files and (JH) scg\22.
 - Other mods that change scg\22 or scg\18 squadrons.cfg, skins.cfg, squadrons-codes.cfg, the career
   airfield files (locations\**\*.ldfbin) or scg\Scripts 22/18 planes-to-missions / planes-effectiveness.
+
+- Do not enable Pingu's Better BoX AI 2 (vanilla) together with The 8th Airforce: 1.6.11 includes its own AI.
+- Other mods that change data\swf\interface.gfx or the Quick Mission files in data\scg (blocks_quickmission,
+  templates\701). Maps that bring their own Quick Mission files keep 4 aircraft per flight.
 
 KNOWN LIMITS
 - Every Pe-2 ser.35 in the game becomes a B-17E, also in the Stalingrad, Moscow and Kuban careers and in QMB.
