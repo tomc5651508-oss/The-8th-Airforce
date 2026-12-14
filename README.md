@@ -35,4 +35,4 @@ Full notes: `The 8th Airforce\README - The 8th Airforce.txt`. Credits: `NOTICE.t
 
 1.6.9: B-17 wing break-off cuts straight with closed ends and the engines stay on the inner wing; pale patches through damage holes fixed.
 
-1.6.10: Dedicated server: mod loader enabled ([server] enabled=1 in bin/game/gbml.ini).
+1.6.10: B-17 torn wing, tailplane and rear fuselage breaks (bent struts, wiring, burnt and bare-metal lips); large loose parts after a break fixed (small strut pieces can still float close to a break at near range); server gbml.ini enabled=1 for dedicated hosts.
