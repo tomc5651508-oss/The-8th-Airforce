@@ -1,4 +1,4 @@
-The 8th Airforce 1.6.8 - B-17E squadron for the Normandy and Bodenplatte careers
+The 8th Airforce 1.6.9 - B-17E squadron for the Normandy and Bodenplatte careers
 =======================================================================================
 
 PRIVATE BUILD. The B-17E exterior, cockpit, turret guns, crew seating and skins are the Jungle Hawks WT build
@@ -37,6 +37,8 @@ WHAT IT DOES
   1.6.8: new B-17 default skin (also the 324th BS skin and the stock skin slots).
   1.6.8: B-17 waist and radio room walls matte (no sky reflection through the gunner windows).
   1.6.8: Pe-2 gunner stations (box with gunner under the B-17 belly) hidden.
+  1.6.9: B-17 wing break-off cuts straight with closed ends, engines stay on the inner wing; pale patches through
+  damage holes fixed.
 - Adds the PLAYER squadron "324th Bombardment Squadron" (id 103801, country USA) to two careers
   (1.6: selectable in the career squadron list; it also flies as AI in other pilots' missions):
   Normandy (scg 22):    West Malling 15.04.1944 - 21.07.1944, Ibsley 22.07.1944 - 22.08.1944
