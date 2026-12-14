@@ -4,7 +4,7 @@ MCU_H_Input
   Name = "OBJECT_ON_PLAYER";
   Desc = "";
   Targets = [];
-  Objects = [3,4,5,6,48,52,56,60,64,68];
+  Objects = [3,4,5,6,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108];
   XPos = -4230.430;
   YPos = 0.000;
   ZPos = 1597.930;
@@ -81,7 +81,7 @@ MCU_H_Dynamic
   Index = 10;
   Name = "FRIENDLY_TYPE";
   Desc = "";
-  Targets = [3,4,5,6,48,52,56,60,64,68];
+  Targets = [3,4,5,6,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108];
   Objects = [];
   XPos = -4395.310;
   YPos = 0.000;
@@ -192,7 +192,7 @@ MCU_CMD_Formation
   Name = "Formation";
   Desc = "";
   Targets = [];
-  Objects = [3];
+  Objects = [3,72];
   XPos = -4417.240;
   YPos = 0.000;
   ZPos = 1831.260;
@@ -478,7 +478,7 @@ MCU_H_Input
   Name = "OBJECT_TO_MAIN_ACTION";
   Desc = "";
   Targets = [];
-  Objects = [3];
+  Objects = [3,72];
   XPos = -4230.110;
   YPos = 0.000;
   ZPos = 1744.520;
@@ -1232,6 +1232,966 @@ MCU_H_Dynamic
   Targets = [68];
   Objects = [];
   XPos = -4887.211;
+  YPos = 17.795;
+  ZPos = 1302.235;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Property = "TCode";
+  Property = "TCodeColor";
+}
+
+Plane
+{
+  Name = "";
+  Index = 71;
+  LinkTrId = 72;
+  XPos = -5465.540;
+  YPos = 17.795;
+  ZPos = 1789.280;
+  XOri = 0.00;
+  YOri = 359.93;
+  ZOri = 0.00;
+  Script = "LuaScripts\WorldObjects\Planes\Bf109F4.txt";
+  Model = "graphics\planes\bf109f4\bf109f4.mgm";
+  Country = 501;
+  Desc = "";
+  Skin = "";
+  AILevel = 4;
+  CoopStart = 0;
+  NumberInFormation = 0;
+  Vulnerable = 1;
+  Engageable = 1;
+  LimitAmmo = 1;
+  StartInAir = 0;
+  Callsign = 0;
+  Callnum = 1;
+  Time = 60;
+  DamageReport = 50;
+  DamageThreshold = 1;
+  PayloadId = 0;
+  WMMask = 1;
+  AiRTBDecision = 0;
+  DeleteAfterDeath = 1;
+  Spotter = -1;
+  Fuel = 1;
+  TCode = "";
+  TCodeColor = "";
+}
+
+MCU_TR_Entity
+{
+  Index = 72;
+  Name = "Plane entity";
+  Desc = "";
+  Targets = [];
+  Objects = [];
+  XPos = -5465.540;
+  YPos = 17.995;
+  ZPos = 1789.280;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Enabled = 1;
+  MisObjID = 71;
+  OnEvents
+  {
+    OnEvent
+    {
+      Type = 0;
+      TarId = 9;
+    }
+  }
+}
+
+MCU_H_Extended
+{
+  Index = 73;
+  Name = "Extended";
+  Desc = "";
+  Targets = [72];
+  Objects = [];
+  XPos = -4853.670;
+  YPos = 0.000;
+  ZPos = 1678.680;
+  XOri = 0.00;
+  YOri = 180.00;
+  ZOri = 0.00;
+  Order = 10;
+}
+
+MCU_H_Dynamic
+{
+  Index = 74;
+  Name = "PLANE_FR_11_SETTINGS";
+  Desc = "";
+  Targets = [72];
+  Objects = [];
+  XPos = -4953.211;
+  YPos = 17.795;
+  ZPos = 1302.235;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Property = "TCode";
+  Property = "TCodeColor";
+}
+
+Plane
+{
+  Name = "";
+  Index = 75;
+  LinkTrId = 76;
+  XPos = -5538.740;
+  YPos = 17.795;
+  ZPos = 1736.800;
+  XOri = 0.00;
+  YOri = 359.93;
+  ZOri = 0.00;
+  Script = "LuaScripts\WorldObjects\Planes\Bf109F4.txt";
+  Model = "graphics\planes\bf109f4\bf109f4.mgm";
+  Country = 501;
+  Desc = "";
+  Skin = "";
+  AILevel = 4;
+  CoopStart = 0;
+  NumberInFormation = 1;
+  Vulnerable = 1;
+  Engageable = 1;
+  LimitAmmo = 1;
+  StartInAir = 0;
+  Callsign = 0;
+  Callnum = 2;
+  Time = 60;
+  DamageReport = 50;
+  DamageThreshold = 1;
+  PayloadId = 0;
+  WMMask = 1;
+  AiRTBDecision = 0;
+  DeleteAfterDeath = 1;
+  Spotter = -1;
+  Fuel = 1;
+  TCode = "";
+  TCodeColor = "";
+}
+
+MCU_TR_Entity
+{
+  Index = 76;
+  Name = "Plane entity";
+  Desc = "";
+  Targets = [72];
+  Objects = [];
+  XPos = -5538.740;
+  YPos = 17.995;
+  ZPos = 1736.800;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Enabled = 1;
+  MisObjID = 75;
+  OnEvents
+  {
+    OnEvent
+    {
+      Type = 0;
+      TarId = 9;
+    }
+  }
+}
+
+MCU_H_Extended
+{
+  Index = 77;
+  Name = "Extended";
+  Desc = "";
+  Targets = [76];
+  Objects = [];
+  XPos = -4893.670;
+  YPos = 0.000;
+  ZPos = 1678.680;
+  XOri = 0.00;
+  YOri = 180.00;
+  ZOri = 0.00;
+  Order = 11;
+}
+
+MCU_H_Dynamic
+{
+  Index = 78;
+  Name = "PLANE_FR_12_SETTINGS";
+  Desc = "";
+  Targets = [76];
+  Objects = [];
+  XPos = -5019.211;
+  YPos = 17.795;
+  ZPos = 1302.235;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Property = "TCode";
+  Property = "TCodeColor";
+}
+
+Plane
+{
+  Name = "";
+  Index = 79;
+  LinkTrId = 80;
+  XPos = -5605.480;
+  YPos = 17.795;
+  ZPos = 1690.450;
+  XOri = 0.00;
+  YOri = 359.93;
+  ZOri = 0.00;
+  Script = "LuaScripts\WorldObjects\Planes\Bf109F4.txt";
+  Model = "graphics\planes\bf109f4\bf109f4.mgm";
+  Country = 501;
+  Desc = "";
+  Skin = "";
+  AILevel = 4;
+  CoopStart = 0;
+  NumberInFormation = 2;
+  Vulnerable = 1;
+  Engageable = 1;
+  LimitAmmo = 1;
+  StartInAir = 0;
+  Callsign = 0;
+  Callnum = 3;
+  Time = 60;
+  DamageReport = 50;
+  DamageThreshold = 1;
+  PayloadId = 0;
+  WMMask = 1;
+  AiRTBDecision = 0;
+  DeleteAfterDeath = 1;
+  Spotter = -1;
+  Fuel = 1;
+  TCode = "";
+  TCodeColor = "";
+}
+
+MCU_TR_Entity
+{
+  Index = 80;
+  Name = "Plane entity";
+  Desc = "";
+  Targets = [72];
+  Objects = [];
+  XPos = -5605.480;
+  YPos = 17.995;
+  ZPos = 1690.450;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Enabled = 1;
+  MisObjID = 79;
+  OnEvents
+  {
+    OnEvent
+    {
+      Type = 0;
+      TarId = 9;
+    }
+  }
+}
+
+MCU_H_Extended
+{
+  Index = 81;
+  Name = "Extended";
+  Desc = "";
+  Targets = [80];
+  Objects = [];
+  XPos = -4933.670;
+  YPos = 0.000;
+  ZPos = 1678.680;
+  XOri = 0.00;
+  YOri = 180.00;
+  ZOri = 0.00;
+  Order = 12;
+}
+
+MCU_H_Dynamic
+{
+  Index = 82;
+  Name = "PLANE_FR_13_SETTINGS";
+  Desc = "";
+  Targets = [80];
+  Objects = [];
+  XPos = -5085.211;
+  YPos = 17.795;
+  ZPos = 1302.235;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Property = "TCode";
+  Property = "TCodeColor";
+}
+
+Plane
+{
+  Name = "";
+  Index = 83;
+  LinkTrId = 84;
+  XPos = -5673.460;
+  YPos = 17.795;
+  ZPos = 1640.710;
+  XOri = 0.00;
+  YOri = 359.93;
+  ZOri = 0.00;
+  Script = "LuaScripts\WorldObjects\Planes\Bf109F4.txt";
+  Model = "graphics\planes\bf109f4\bf109f4.mgm";
+  Country = 501;
+  Desc = "";
+  Skin = "";
+  AILevel = 4;
+  CoopStart = 0;
+  NumberInFormation = 3;
+  Vulnerable = 1;
+  Engageable = 1;
+  LimitAmmo = 1;
+  StartInAir = 0;
+  Callsign = 0;
+  Callnum = 4;
+  Time = 60;
+  DamageReport = 50;
+  DamageThreshold = 1;
+  PayloadId = 0;
+  WMMask = 1;
+  AiRTBDecision = 0;
+  DeleteAfterDeath = 1;
+  Spotter = -1;
+  Fuel = 1;
+  TCode = "";
+  TCodeColor = "";
+}
+
+MCU_TR_Entity
+{
+  Index = 84;
+  Name = "Plane entity";
+  Desc = "";
+  Targets = [72];
+  Objects = [];
+  XPos = -5673.460;
+  YPos = 17.995;
+  ZPos = 1640.710;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Enabled = 1;
+  MisObjID = 83;
+  OnEvents
+  {
+    OnEvent
+    {
+      Type = 0;
+      TarId = 9;
+    }
+  }
+}
+
+MCU_H_Extended
+{
+  Index = 85;
+  Name = "Extended";
+  Desc = "";
+  Targets = [84];
+  Objects = [];
+  XPos = -4973.670;
+  YPos = 0.000;
+  ZPos = 1678.680;
+  XOri = 0.00;
+  YOri = 180.00;
+  ZOri = 0.00;
+  Order = 13;
+}
+
+MCU_H_Dynamic
+{
+  Index = 86;
+  Name = "PLANE_FR_14_SETTINGS";
+  Desc = "";
+  Targets = [84];
+  Objects = [];
+  XPos = -5151.211;
+  YPos = 17.795;
+  ZPos = 1302.235;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Property = "TCode";
+  Property = "TCodeColor";
+}
+
+Plane
+{
+  Name = "";
+  Index = 87;
+  LinkTrId = 88;
+  XPos = -5742.767;
+  YPos = 17.795;
+  ZPos = 1591.187;
+  XOri = 0.00;
+  YOri = 359.93;
+  ZOri = 0.00;
+  Script = "LuaScripts\WorldObjects\Planes\Bf109F4.txt";
+  Model = "graphics\planes\bf109f4\bf109f4.mgm";
+  Country = 501;
+  Desc = "";
+  Skin = "";
+  AILevel = 4;
+  CoopStart = 0;
+  NumberInFormation = 4;
+  Vulnerable = 1;
+  Engageable = 1;
+  LimitAmmo = 1;
+  StartInAir = 0;
+  Callsign = 0;
+  Callnum = 5;
+  Time = 60;
+  DamageReport = 50;
+  DamageThreshold = 1;
+  PayloadId = 0;
+  WMMask = 1;
+  AiRTBDecision = 0;
+  DeleteAfterDeath = 1;
+  Spotter = -1;
+  Fuel = 1;
+  TCode = "";
+  TCodeColor = "";
+}
+
+MCU_TR_Entity
+{
+  Index = 88;
+  Name = "Plane entity";
+  Desc = "";
+  Targets = [72];
+  Objects = [];
+  XPos = -5742.767;
+  YPos = 17.995;
+  ZPos = 1591.187;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Enabled = 1;
+  MisObjID = 87;
+  OnEvents
+  {
+    OnEvent
+    {
+      Type = 0;
+      TarId = 9;
+    }
+  }
+}
+
+MCU_H_Extended
+{
+  Index = 89;
+  Name = "Extended";
+  Desc = "";
+  Targets = [88];
+  Objects = [];
+  XPos = -5013.670;
+  YPos = 0.000;
+  ZPos = 1678.680;
+  XOri = 0.00;
+  YOri = 180.00;
+  ZOri = 0.00;
+  Order = 14;
+}
+
+MCU_H_Dynamic
+{
+  Index = 90;
+  Name = "PLANE_FR_15_SETTINGS";
+  Desc = "";
+  Targets = [88];
+  Objects = [];
+  XPos = -5217.211;
+  YPos = 17.795;
+  ZPos = 1302.235;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Property = "TCode";
+  Property = "TCodeColor";
+}
+
+Plane
+{
+  Name = "";
+  Index = 91;
+  LinkTrId = 92;
+  XPos = -5812.073;
+  YPos = 17.795;
+  ZPos = 1541.663;
+  XOri = 0.00;
+  YOri = 359.93;
+  ZOri = 0.00;
+  Script = "LuaScripts\WorldObjects\Planes\Bf109F4.txt";
+  Model = "graphics\planes\bf109f4\bf109f4.mgm";
+  Country = 501;
+  Desc = "";
+  Skin = "";
+  AILevel = 4;
+  CoopStart = 0;
+  NumberInFormation = 5;
+  Vulnerable = 1;
+  Engageable = 1;
+  LimitAmmo = 1;
+  StartInAir = 0;
+  Callsign = 0;
+  Callnum = 6;
+  Time = 60;
+  DamageReport = 50;
+  DamageThreshold = 1;
+  PayloadId = 0;
+  WMMask = 1;
+  AiRTBDecision = 0;
+  DeleteAfterDeath = 1;
+  Spotter = -1;
+  Fuel = 1;
+  TCode = "";
+  TCodeColor = "";
+}
+
+MCU_TR_Entity
+{
+  Index = 92;
+  Name = "Plane entity";
+  Desc = "";
+  Targets = [72];
+  Objects = [];
+  XPos = -5812.073;
+  YPos = 17.995;
+  ZPos = 1541.663;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Enabled = 1;
+  MisObjID = 91;
+  OnEvents
+  {
+    OnEvent
+    {
+      Type = 0;
+      TarId = 9;
+    }
+  }
+}
+
+MCU_H_Extended
+{
+  Index = 93;
+  Name = "Extended";
+  Desc = "";
+  Targets = [92];
+  Objects = [];
+  XPos = -5053.670;
+  YPos = 0.000;
+  ZPos = 1678.680;
+  XOri = 0.00;
+  YOri = 180.00;
+  ZOri = 0.00;
+  Order = 15;
+}
+
+MCU_H_Dynamic
+{
+  Index = 94;
+  Name = "PLANE_FR_16_SETTINGS";
+  Desc = "";
+  Targets = [92];
+  Objects = [];
+  XPos = -5283.211;
+  YPos = 17.795;
+  ZPos = 1302.235;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Property = "TCode";
+  Property = "TCodeColor";
+}
+
+Plane
+{
+  Name = "";
+  Index = 95;
+  LinkTrId = 96;
+  XPos = -5881.380;
+  YPos = 17.795;
+  ZPos = 1492.140;
+  XOri = 0.00;
+  YOri = 359.93;
+  ZOri = 0.00;
+  Script = "LuaScripts\WorldObjects\Planes\Bf109F4.txt";
+  Model = "graphics\planes\bf109f4\bf109f4.mgm";
+  Country = 501;
+  Desc = "";
+  Skin = "";
+  AILevel = 4;
+  CoopStart = 0;
+  NumberInFormation = 6;
+  Vulnerable = 1;
+  Engageable = 1;
+  LimitAmmo = 1;
+  StartInAir = 0;
+  Callsign = 0;
+  Callnum = 7;
+  Time = 60;
+  DamageReport = 50;
+  DamageThreshold = 1;
+  PayloadId = 0;
+  WMMask = 1;
+  AiRTBDecision = 0;
+  DeleteAfterDeath = 1;
+  Spotter = -1;
+  Fuel = 1;
+  TCode = "";
+  TCodeColor = "";
+}
+
+MCU_TR_Entity
+{
+  Index = 96;
+  Name = "Plane entity";
+  Desc = "";
+  Targets = [72];
+  Objects = [];
+  XPos = -5881.380;
+  YPos = 17.995;
+  ZPos = 1492.140;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Enabled = 1;
+  MisObjID = 95;
+  OnEvents
+  {
+    OnEvent
+    {
+      Type = 0;
+      TarId = 9;
+    }
+  }
+}
+
+MCU_H_Extended
+{
+  Index = 97;
+  Name = "Extended";
+  Desc = "";
+  Targets = [96];
+  Objects = [];
+  XPos = -5093.670;
+  YPos = 0.000;
+  ZPos = 1678.680;
+  XOri = 0.00;
+  YOri = 180.00;
+  ZOri = 0.00;
+  Order = 16;
+}
+
+MCU_H_Dynamic
+{
+  Index = 98;
+  Name = "PLANE_FR_17_SETTINGS";
+  Desc = "";
+  Targets = [96];
+  Objects = [];
+  XPos = -5349.211;
+  YPos = 17.795;
+  ZPos = 1302.235;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Property = "TCode";
+  Property = "TCodeColor";
+}
+
+Plane
+{
+  Name = "";
+  Index = 99;
+  LinkTrId = 100;
+  XPos = -5950.687;
+  YPos = 17.795;
+  ZPos = 1442.617;
+  XOri = 0.00;
+  YOri = 359.93;
+  ZOri = 0.00;
+  Script = "LuaScripts\WorldObjects\Planes\Bf109F4.txt";
+  Model = "graphics\planes\bf109f4\bf109f4.mgm";
+  Country = 501;
+  Desc = "";
+  Skin = "";
+  AILevel = 4;
+  CoopStart = 0;
+  NumberInFormation = 7;
+  Vulnerable = 1;
+  Engageable = 1;
+  LimitAmmo = 1;
+  StartInAir = 0;
+  Callsign = 0;
+  Callnum = 8;
+  Time = 60;
+  DamageReport = 50;
+  DamageThreshold = 1;
+  PayloadId = 0;
+  WMMask = 1;
+  AiRTBDecision = 0;
+  DeleteAfterDeath = 1;
+  Spotter = -1;
+  Fuel = 1;
+  TCode = "";
+  TCodeColor = "";
+}
+
+MCU_TR_Entity
+{
+  Index = 100;
+  Name = "Plane entity";
+  Desc = "";
+  Targets = [72];
+  Objects = [];
+  XPos = -5950.687;
+  YPos = 17.995;
+  ZPos = 1442.617;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Enabled = 1;
+  MisObjID = 99;
+  OnEvents
+  {
+    OnEvent
+    {
+      Type = 0;
+      TarId = 9;
+    }
+  }
+}
+
+MCU_H_Extended
+{
+  Index = 101;
+  Name = "Extended";
+  Desc = "";
+  Targets = [100];
+  Objects = [];
+  XPos = -5133.670;
+  YPos = 0.000;
+  ZPos = 1678.680;
+  XOri = 0.00;
+  YOri = 180.00;
+  ZOri = 0.00;
+  Order = 17;
+}
+
+MCU_H_Dynamic
+{
+  Index = 102;
+  Name = "PLANE_FR_18_SETTINGS";
+  Desc = "";
+  Targets = [100];
+  Objects = [];
+  XPos = -5415.211;
+  YPos = 17.795;
+  ZPos = 1302.235;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Property = "TCode";
+  Property = "TCodeColor";
+}
+
+Plane
+{
+  Name = "";
+  Index = 103;
+  LinkTrId = 104;
+  XPos = -6019.993;
+  YPos = 17.795;
+  ZPos = 1393.093;
+  XOri = 0.00;
+  YOri = 359.93;
+  ZOri = 0.00;
+  Script = "LuaScripts\WorldObjects\Planes\Bf109F4.txt";
+  Model = "graphics\planes\bf109f4\bf109f4.mgm";
+  Country = 501;
+  Desc = "";
+  Skin = "";
+  AILevel = 4;
+  CoopStart = 0;
+  NumberInFormation = 8;
+  Vulnerable = 1;
+  Engageable = 1;
+  LimitAmmo = 1;
+  StartInAir = 0;
+  Callsign = 0;
+  Callnum = 9;
+  Time = 60;
+  DamageReport = 50;
+  DamageThreshold = 1;
+  PayloadId = 0;
+  WMMask = 1;
+  AiRTBDecision = 0;
+  DeleteAfterDeath = 1;
+  Spotter = -1;
+  Fuel = 1;
+  TCode = "";
+  TCodeColor = "";
+}
+
+MCU_TR_Entity
+{
+  Index = 104;
+  Name = "Plane entity";
+  Desc = "";
+  Targets = [72];
+  Objects = [];
+  XPos = -6019.993;
+  YPos = 17.995;
+  ZPos = 1393.093;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Enabled = 1;
+  MisObjID = 103;
+  OnEvents
+  {
+    OnEvent
+    {
+      Type = 0;
+      TarId = 9;
+    }
+  }
+}
+
+MCU_H_Extended
+{
+  Index = 105;
+  Name = "Extended";
+  Desc = "";
+  Targets = [104];
+  Objects = [];
+  XPos = -5173.670;
+  YPos = 0.000;
+  ZPos = 1678.680;
+  XOri = 0.00;
+  YOri = 180.00;
+  ZOri = 0.00;
+  Order = 18;
+}
+
+MCU_H_Dynamic
+{
+  Index = 106;
+  Name = "PLANE_FR_19_SETTINGS";
+  Desc = "";
+  Targets = [104];
+  Objects = [];
+  XPos = -5481.211;
+  YPos = 17.795;
+  ZPos = 1302.235;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Property = "TCode";
+  Property = "TCodeColor";
+}
+
+Plane
+{
+  Name = "";
+  Index = 107;
+  LinkTrId = 108;
+  XPos = -6089.300;
+  YPos = 17.795;
+  ZPos = 1343.570;
+  XOri = 0.00;
+  YOri = 359.93;
+  ZOri = 0.00;
+  Script = "LuaScripts\WorldObjects\Planes\Bf109F4.txt";
+  Model = "graphics\planes\bf109f4\bf109f4.mgm";
+  Country = 501;
+  Desc = "";
+  Skin = "";
+  AILevel = 4;
+  CoopStart = 0;
+  NumberInFormation = 9;
+  Vulnerable = 1;
+  Engageable = 1;
+  LimitAmmo = 1;
+  StartInAir = 0;
+  Callsign = 0;
+  Callnum = 10;
+  Time = 60;
+  DamageReport = 50;
+  DamageThreshold = 1;
+  PayloadId = 0;
+  WMMask = 1;
+  AiRTBDecision = 0;
+  DeleteAfterDeath = 1;
+  Spotter = -1;
+  Fuel = 1;
+  TCode = "";
+  TCodeColor = "";
+}
+
+MCU_TR_Entity
+{
+  Index = 108;
+  Name = "Plane entity";
+  Desc = "";
+  Targets = [72];
+  Objects = [];
+  XPos = -6089.300;
+  YPos = 17.995;
+  ZPos = 1343.570;
+  XOri = 0.00;
+  YOri = 0.00;
+  ZOri = 0.00;
+  Enabled = 1;
+  MisObjID = 107;
+  OnEvents
+  {
+    OnEvent
+    {
+      Type = 0;
+      TarId = 9;
+    }
+  }
+}
+
+MCU_H_Extended
+{
+  Index = 109;
+  Name = "Extended";
+  Desc = "";
+  Targets = [108];
+  Objects = [];
+  XPos = -5213.670;
+  YPos = 0.000;
+  ZPos = 1678.680;
+  XOri = 0.00;
+  YOri = 180.00;
+  ZOri = 0.00;
+  Order = 19;
+}
+
+MCU_H_Dynamic
+{
+  Index = 110;
+  Name = "PLANE_FR_20_SETTINGS";
+  Desc = "";
+  Targets = [108];
+  Objects = [];
+  XPos = -5547.211;
   YPos = 17.795;
   ZPos = 1302.235;
   XOri = 0.00;

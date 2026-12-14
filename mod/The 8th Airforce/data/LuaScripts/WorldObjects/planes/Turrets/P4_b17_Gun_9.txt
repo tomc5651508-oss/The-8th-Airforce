@@ -38,7 +38,7 @@ VisualRadius=2.0
 mp_site=true
 
 [attach=0]
-	position = 0.117125, -0.630734, 0.199471
+	position = -0.258133, -0.228143, -0.072739
 	object = "LuaScripts/WorldObjects/Bots/P4_Gunner_b17_9.txt"
 	rotation= 0.000000, -29.397818, 0.000000
 [end]

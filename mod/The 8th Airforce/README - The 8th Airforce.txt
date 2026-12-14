@@ -1,4 +1,4 @@
-The 8th Airforce 1.6.12 - B-17E squadron for the Normandy and Bodenplatte careers
+The 8th Airforce 1.6.13 - B-17E squadron for the Normandy and Bodenplatte careers
 =======================================================================================
 
 PRIVATE BUILD. The B-17E exterior, cockpit, turret guns, crew seating and skins are the Jungle Hawks WT build
@@ -51,12 +51,24 @@ WHAT IT DOES
   - Fw 190s are no longer named Zero in the markers (Jungle Hawks was detected by mistake).
   1.6.11: Quick Mission Builder: up to 10 aircraft per flight (dogfight page, all four flights, all stock maps).
   Runway starts place at most 6 friendly aircraft per flight; air starts place all 10.
+  1.6.13: B-17 crew poses: the nose gunner kneels inside the nose with his hands on the gun (his legs were outside the
+  aircraft); the waist and top gunners hold their arms down (they were up in the air) and the top gunner stands under his dome.
+  1.6.13: 12 new loading screens from B-17 flights with the 8th Airforce logo, in place of the four text cards.
+  1.6.13: fixed 4 aircraft per flight on Normandy and three more maps (scg 21, 24, 26, 36) when the menu said 10.
+  1.6.13: Quick Mission Builder: up to 20 aircraft in each of the four slots. Aircraft 11-20 fly as a second flight
+  with a leader, 1.2 km behind the first, with the same type, skill and loadout. Runway starts still place at most 6
+  friendly aircraft per slot. 80 aircraft is a heavy load for the PC: raise the numbers in steps.
+  1.6.13: German fighters now fire on their passes (they held fire: the limits were made for fighter targets), aim
+  ahead of the bomber, and do not drift far away between passes. Settings: bbai.ini [Raid] gun_*, aim_*, setup_far_m.
+  1.6.13: B-17 nose art is white by default (it was black, colour 0, so the pictures did not show): the 324th BS
+  career codes use colour 1 (white) for the nose art, and the nose art character only offers white.
   1.6.11: 8th Airforce marker HUD (new plugin gbml\eighthhud.dll, settings in gbml\eighthhud.ini):
   - The Pe-2 ser.35 slot is called B-17E; every other plane has the game's own name. Friend and enemy markers have
     the game's own colours.
   - B-17 markers show the place in the combat box (B-17E Lead 1, High 4, Low 2), friendly ones coloured by squadron:
-    lead white, high blue, low orange. A small plan of the nearest friendly box is drawn at the right of the screen
-    (plan = 0 turns it off). It uses the game's markers: with markers off nothing is shown.
+    lead navy, high blue, low violet (dark since the fix after 1.6.12: the white lead labels could not be read against bright sky).
+    The small plan of the nearest friendly box is now off, because its triangles looked like aircraft markers (plan = 1 turns it on).
+    It uses the game's markers: with markers off nothing is shown.
   1.6.11: B-17 damage: inner parts (ribs, wiring, bomb bay, engines, crew equipment, dark inner skin) stay visible after a hit. Before,
   the game removed them as soon as that part was damaged. Small floating strut pieces near the breaks removed.
   1.6.11: crew speak English: the B-17E belongs to USA in the menus and in missions (was Soviet Union).
@@ -64,8 +76,8 @@ WHAT IT DOES
   1.6.11: pilot, copilot and nose crew wear the officer cap.
   1.6.11: Stonehouse's Dense Flak: heavier AAA fire, made by Stonehouse and used with permission (see CREDITS.txt).
   1.6.12: 8th AF logo and menu branding: title screen, loading screens and menus in 8th Airforce style (data\swf\il2\eighthaf):
-  logo on the main menu, B-17 boot screen, navy / red / white menu colours, and four information cards on the
-  loading screens (welcome, new features, contents, known bugs). gamesplash.gfx and preloader.gfx are new in the pack.
+  logo on the main menu, B-17 boot screen, navy / red / white menu colours, and 12 loading
+  screens from B-17 flights (1.6.13: pictures with the logo, no text cards). gamesplash.gfx and preloader.gfx are new in the pack.
 - Dense flak by Stonehouse (used with his permission): gunner AI and heavy gun settings from Stonehouse's AAA mod.
 - Adds the PLAYER squadron "324th Bombardment Squadron" (id 103801, country USA) to two careers
   (1.6: selectable in the career squadron list; it also flies as AI in other pilots' missions):
@@ -89,8 +101,8 @@ WHAT IT DOES
   ( Froggy   ) Hatchet Hannah   + Hellzapoppin   . Maximum Effort   / Mighty Mouse   : Old Mother B
   ; Ship of the Desert   < Skunker   = Superstitious Aloysius   > Target for Tonight   ? The Burro
   @ The Crew   [ The Ogres   ] Thunder Chief   ^ Uncle Sam   _ Worry Bird
-  The decal sheet is white-keyed like the stock code sheets; the game tints it with the code colour. Colour 0
-  is set for the nose art; if the pictures show tinted, pick another code colour in the hangar.
+  The decal sheet is white-keyed like the stock code sheets; the game tints it with the code colour, so the nose art
+  uses white (colour 1) only. Tail code colours are unchanged.
 - Squadron skin: JH_B17E_Late_WT (plain olive drab, star and bar) on every 324th BS aircraft; the jungle camo
   skin (41-2504) stays in the hangar list only.
 - Works without Jungle Hawks.

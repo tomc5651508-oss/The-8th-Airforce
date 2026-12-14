@@ -24,7 +24,7 @@ scene_type=0
 
 
 
-// Tactical Code properties (The 8th Airforce: chars 0-2 tail code, char 3 = nose art)
+// Tactical Code properties (The 8th Airforce: chars 0-2 tail code, char 3 = nose art, colour 1 = white only so the art is not tinted)
 TacticalCodeTexture=-1,"graphics\textures\Common\TacticalCodes_8AF.dds"
 TacticalCharsNum=4
 TacticalCharArg0=71
@@ -34,7 +34,7 @@ TacticalCharArg3=74
 TacticalChars=0,-1,"*0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ","01234"
 TacticalChars=1,-1,"*0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ","01234"
 TacticalChars=2,-1,"*0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ","01234"
-TacticalChars=3,-1,"*!#$%&'()+./:;<=>?@[]^_","01234"
+TacticalChars=3,-1,"*!#$%&'()+./:;<=>?@[]^_","1"
 
 // DefArgs
 
