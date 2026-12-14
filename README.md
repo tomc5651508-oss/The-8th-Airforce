@@ -34,3 +34,5 @@ Full notes: `The 8th Airforce\README - The 8th Airforce.txt`. Credits: `NOTICE.t
 1.6.8: B-17 waist and radio room walls matte (no sky showing through the gunner windows); the Pe-2 gunner station box under the B-17 belly removed; new default B-17 skin.
 
 1.6.9: B-17 wing break-off cuts straight with closed ends and the engines stay on the inner wing; pale patches through damage holes fixed.
+
+1.6.10: Dedicated server: mod loader enabled ([server] enabled=1 in bin/game/gbml.ini).
