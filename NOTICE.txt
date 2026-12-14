@@ -10,3 +10,4 @@ The 8th Airforce - free, non-commercial, for IL-2 Great Battles only.
 - B-17E performance reference: IL-2 1946 B-17E flight model data (1C).
 - GB Mod Loader 1.5.0 and the planeint plugin base (scriptcrc): Dusty. Redistributed with Dusty's permission.
 - jhfm (fork of Dusty's fmfix), crew seating, career squadron: Pingu / Jungle Hawks.
+- Dense flak by Stonehouse: portions of Stonehouse's AAA mod, used with his permission.

@@ -9,6 +9,7 @@ B-17E Flying Fortress squadron for the IL-2 Great Battles Normandy and Bodenplat
 - 1.6.2: tail and ball gunners sit inside the fuselage (same crew files as Jungle Hawks v2.6.17).
 - B-17E engine sounds (VSM v7.5 Wright R-1820) in a copy of the stock sound bank.
 - 22 nose art pictures as the 4th tactical-code character on both nose sides.
+- Dense flak by Stonehouse (used with his permission).
 
 ## Install
 1. Download `The 8th Airforce <version>.zip` from Releases and unzip it anywhere.
@@ -38,3 +39,5 @@ Full notes: `The 8th Airforce\README - The 8th Airforce.txt`. Credits: `NOTICE.t
 1.6.10: B-17 torn wing, tailplane and rear fuselage breaks (bent struts, wiring, burnt and bare-metal lips); large loose parts after a break fixed (small strut pieces can still float close to a break at near range); server gbml.ini enabled=1 for dedicated hosts.
 
 1.6.11: B-17 inner parts (ribs, wiring, bomb bay, engines, crew equipment) stay visible in damage holes; small floating strut bits removed; crew speak English (the B-17 belongs to USA); nose art shows for every tactical code; pilot, copilot and nose crew wear the officer cap; dense flak; raid AI (bomber box, escorts, fighter passes); up to 10 aircraft per flight in Quick Mission; 8th Airforce marker HUD. Do not enable Pingu's Better BoX AI 2 (vanilla) together with The 8th Airforce: 1.6.11 includes its own AI.
+
+1.6.12: 8th AF logo and menu branding (title screen, loading screens, menu colours). Dense flak by Stonehouse (used with his permission) credited in the features.

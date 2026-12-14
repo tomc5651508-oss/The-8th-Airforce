@@ -1,4 +1,4 @@
-The 8th Airforce 1.6.11 - B-17E squadron for the Normandy and Bodenplatte careers
+The 8th Airforce 1.6.12 - B-17E squadron for the Normandy and Bodenplatte careers
 =======================================================================================
 
 PRIVATE BUILD. The B-17E exterior, cockpit, turret guns, crew seating and skins are the Jungle Hawks WT build
@@ -61,7 +61,12 @@ WHAT IT DOES
   the game removed them as soon as that part was damaged. Small floating strut pieces near the breaks removed.
   1.6.11: crew speak English: the B-17E belongs to USA in the menus and in missions (was Soviet Union).
   1.6.11: nose art shows for every tactical code (before, only with a picture character as the 4th character).
-  1.6.11: pilot, copilot and nose crew wear the officer cap. Dense flak for the anti-aircraft guns (see CREDITS.txt).
+  1.6.11: pilot, copilot and nose crew wear the officer cap.
+  1.6.11: Stonehouse's Dense Flak: heavier AAA fire, made by Stonehouse and used with permission (see CREDITS.txt).
+  1.6.12: 8th AF logo and menu branding: title screen, loading screens and menus in 8th Airforce style (data\swf\il2\eighthaf):
+  logo on the main menu, B-17 boot screen, navy / red / white menu colours, and four information cards on the
+  loading screens (welcome, new features, contents, known bugs). gamesplash.gfx and preloader.gfx are new in the pack.
+- Dense flak by Stonehouse (used with his permission): gunner AI and heavy gun settings from Stonehouse's AAA mod.
 - Adds the PLAYER squadron "324th Bombardment Squadron" (id 103801, country USA) to two careers
   (1.6: selectable in the career squadron list; it also flies as AI in other pilots' missions):
   Normandy (scg 22):    West Malling 15.04.1944 - 21.07.1944, Ibsley 22.07.1944 - 22.08.1944
