@@ -1,4 +1,4 @@
-The 8th Airforce 1.6.13 - B-17E squadron for the Normandy and Bodenplatte careers
+The 8th Airforce 1.6.14 - B-17E squadron for the Normandy and Bodenplatte careers
 =======================================================================================
 
 PRIVATE BUILD. The B-17E exterior, cockpit, turret guns, crew seating and skins are the Jungle Hawks WT build
@@ -51,6 +51,8 @@ WHAT IT DOES
   - Fw 190s are no longer named Zero in the markers (Jungle Hawks was detected by mistake).
   1.6.11: Quick Mission Builder: up to 10 aircraft per flight (dogfight page, all four flights, all stock maps).
   Runway starts place at most 6 friendly aircraft per flight; air starts place all 10.
+  1.6.14: bomb group skins: 9 new B-17 skins for the 91st, 303rd, 306th, 100th, 95th (2), 384th (2) and 401st Bomb
+  Groups. The career 324th BS now flies its 91st BG skin.
   1.6.13: B-17 crew poses: the nose gunner kneels inside the nose with his hands on the gun (his legs were outside the
   aircraft); the waist and top gunners hold their arms down (they were up in the air) and the top gunner stands under his dome.
   1.6.13: 12 new loading screens from B-17 flights with the 8th Airforce logo, in place of the four text cards.
@@ -103,7 +105,7 @@ WHAT IT DOES
   @ The Crew   [ The Ogres   ] Thunder Chief   ^ Uncle Sam   _ Worry Bird
   The decal sheet is white-keyed like the stock code sheets; the game tints it with the code colour, so the nose art
   uses white (colour 1) only. Tail code colours are unchanged.
-- Squadron skin: JH_B17E_Late_WT (plain olive drab, star and bar) on every 324th BS aircraft; the jungle camo
+- Squadron skin: JH_8AF_91BG_324BS_DF_OD (91st Bomb Group, codes DF, Triangle A) on every 324th BS aircraft; the jungle camo
   skin (41-2504) stays in the hangar list only.
 - Works without Jungle Hawks.
 

@@ -29,6 +29,15 @@ unlockId,	id,				country,	denyTaccode|
 1,	pe2s35/JH_B17E_Late_WT.dds,	103|
 2,	pe2s35/JH_B17E_41-2504_WT.dds,	103,	1|
 3,	pe2s35/JH_B17E_WT_Original.dds,	103|
+4,	pe2s35/JH_8AF_91BG_324BS_DF_OD.dds,	103|
+5,	pe2s35/JH_8AF_303BG_358BS_VK_OD.dds,	103|
+6,	pe2s35/JH_8AF_306BG_367BS_GY_OD.dds,	103|
+7,	pe2s35/JH_8AF_100BG_418BS_LD_OD.dds,	103|
+8,	pe2s35/JH_8AF_95BG_336BS_ET_NMF.dds,	103|
+9,	pe2s35/JH_8AF_384BG_544BS_SU_NMF.dds,	103|
+10,	pe2s35/JH_8AF_95BG_336BS_ET_OD.dds,	103|
+11,	pe2s35/JH_8AF_384BG_545BS_JD_OD.dds,	103|
+12,	pe2s35/JH_8AF_401BG_613BS_IN_OD.dds,	103|
 
 &stations=
 id,

@@ -3,7 +3,7 @@
 B-17E Flying Fortress squadron for the IL-2 Great Battles Normandy and Bodenplatte careers. Stock game only, no Jungle Hawks needed.
 
 - The Pe-2 ser.35 becomes the Jungle Hawks B-17E: exterior, cockpit, 7 gun stations with crew, US bomb loads, skins, B-17E flight model figures (jhfm, B-17E only).
-- Player squadron "324th Bombardment Squadron" (USA, plain olive-drab skin) in both careers: Normandy (West Malling, then Ibsley) and Bodenplatte (Chievres). Pick it in a new career (country USA); it needs the Pe-2 ser.35 (Battle of Moscow) in your account. Day level-bombing missions with stock templates, flights of 6 B-17E.
+- Player squadron "324th Bombardment Squadron" (USA, 91st Bomb Group skin) in both careers: Normandy (West Malling, then Ibsley) and Bodenplatte (Chievres). Pick it in a new career (country USA); it needs the Pe-2 ser.35 (Battle of Moscow) in your account. Day level-bombing missions with stock templates, flights of 6 B-17E.
 - 1.6 crew fix: all B-17 gunners sit inside the fuselage. Waist, radio and ball gunners no longer slide out of the aircraft with their animation, waist gunners face their windows, tail gunner sits inside behind his guns, nose gunner's head stays under the glass, top gunner is centred in his ring.
 - 1.6.1: all four prop blur disks shown (before: only the two on one wing).
 - 1.6.2: tail and ball gunners sit inside the fuselage (same crew files as Jungle Hawks v2.6.17).
@@ -43,3 +43,5 @@ Full notes: `The 8th Airforce\README - The 8th Airforce.txt`. Credits: `NOTICE.t
 1.6.12: 8th AF logo and menu branding (title screen, loading screens, menu colours). Dense flak by Stonehouse (used with his permission) credited in the features.
 
 1.6.13: B-17 crew poses (nose gunner kneels inside the nose, waist and top gunners hold their arms down); nose art white by default; German fighters fire on their passes at the bombers, aim ahead of them and come back sooner; Quick Mission up to 20 aircraft per slot, 40 per side, and the 4-aircraft limit on Normandy and three more maps fixed; darker marker labels; 12 new loading screens with the 8th Airforce logo.
+
+1.6.14: 9 new B-17 bomb group skins: 91st, 303rd, 306th, 100th, 95th (2), 384th (2) and 401st BG. The career 324th BS now flies its 91st BG skin.
