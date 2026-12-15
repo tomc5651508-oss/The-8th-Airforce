@@ -89,21 +89,6 @@ def cap(cap_png, width):
     return c.resize((width, round(c.height * width / c.width)), Image.LANCZOS)
 
 
-def map_card(eighth, size, angle):
-    """a briefing-sheet card: a loading-screen sky at low colour under a typed heading"""
-    card = Image.new("RGBA", size, (232, 224, 200, 255))
-    d = ImageDraw.Draw(card)
-    f = ImageFont.truetype(FONT_B, 22)
-    fs = ImageFont.truetype(FONT_B, 14)
-    d.text((22, 18), "VIII BOMBER COMMAND", font=f, fill=(40, 30, 20, 255))
-    d.text((22, 48), "FIELD ORDER  -  MISSION BRIEFING", font=fs, fill=(90, 30, 20, 255))
-    d.line((22, 70, size[0] - 22, 70), fill=(120, 100, 70, 255), width=2)
-    for i in range(9):
-        d.line((22, 92 + i * 22, size[0] - 22 - (i * 37) % 90, 92 + i * 22), fill=(150, 135, 105, 255), width=1)
-    d.rectangle((0, 0, size[0] - 1, size[1] - 1), outline=(190, 178, 150, 255))
-    return shadow(card.rotate(angle, expand=True, resample=Image.BICUBIC), alpha=100)
-
-
 PAPER_R = 716          # right edge of the paper on the Play / Install desks (Pingu 15 Dec: reach past the last tab and
                        # leave room for a column of buttons down the right side of the sheet)
 
@@ -134,17 +119,21 @@ def desk(jh, eighth, cap_png, which):
     if which == "play":
         lg = logo(eighth, 262)
         place(img, shadow(lg, (3, 4), 4, 140), 728, 8)
-        place(img, map_card(eighth, (230, 250), 4), 724, 104)
-        place(img, photo(ld / "01.png", (760, 260, 1920, 1000), (206, 134), -4), 752, 196)
-        place(img, photo(ld / "15.png", (680, 300, 1920, 1035), (190, 112), 5), 712, 352)
-        place(img, shadow(cap(cap_png, 120), (4, 6), 5, 110), 690, 520)
+        # real USAAF documents go here (tools\\put_docs.py; Pingu 15 Dec: no made-up papers): between this
+        # layer and the photos + cap, which are kept as desk_play_over.png
+        under = img.copy()
+        over = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        place(over, photo(ld / "15.png", (680, 300, 1920, 1035), (190, 112), 5), 712, 352)
+        place(over, shadow(cap(cap_png, 120), (4, 6), 5, 110), 690, 520)
+        img.alpha_composite(over)
+        return img.convert("RGB"), under.convert("RGB"), over
     elif which == "install":
         lg = logo(eighth, 262)
         place(img, shadow(lg, (3, 4), 4, 140), 728, 8)
         place(img, photo(ld / "10.png", (680, 350, 1920, 1080), (220, 132), 4), 722, 112)
         place(img, photo(ld / "14.png", (0, 330, 1300, 1052), (206, 116), -5), 728, 262)
         place(img, shadow(cap(cap_png, 120), (4, 6), 5, 110), 690, 520)
-    return img.convert("RGB")
+    return img.convert("RGB"), None, None
 
 
 def download_bg(eighth):
@@ -254,8 +243,13 @@ def main():
     jh, eighth, cap_png, out = Path(a.jh), Path(a.eighth), Path(a.cap), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     random.seed(8)
-    desk(jh, eighth, cap_png, "play").save(out / "desk_play.png", optimize=True)
-    desk(jh, eighth, cap_png, "install").save(out / "desk_install.png", optimize=True)
+    full, under, over = desk(jh, eighth, cap_png, "play")
+    full.save(out / "desk_play.png", optimize=True)      # no documents; tools\\put_docs.py adds the real ones
+    lay = Path(__file__).resolve().parent / "desk_layers"
+    lay.mkdir(exist_ok=True)
+    under.save(lay / "desk_play_under.png", optimize=True)
+    over.save(lay / "desk_play_over.png", optimize=True)
+    desk(jh, eighth, cap_png, "install")[0].save(out / "desk_install.png", optimize=True)
     Image.open(jh / "desk_settings.png").save(out / "desk_settings.png", optimize=True)   # plain sheet, no JH content
     im, old = download_bg(eighth)
     im.save(out / "bg_download.png", optimize=True)
