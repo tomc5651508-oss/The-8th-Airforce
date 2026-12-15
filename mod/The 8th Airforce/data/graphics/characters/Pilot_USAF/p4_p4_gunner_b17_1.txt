@@ -26,6 +26,16 @@ lod="graphics/characters/Pilot_USAF/10_p4_p4_gunner_b17_1.mgm",35
 	keyframes="graphics\Characters\Keyframes\C47A\Radist_C47A.mkf","graphics\Characters\Keyframes\C47A\Radist_C47A.ckf"
 	keyframes="graphics\Characters\Keyframes\C47A\CharC47AOnField.mkf","graphics\Characters\Keyframes\C47A\CharC47AOnField.ckf"
 [end]
+[kfgroup=pe2s35]
+	keyframes="graphics\Characters\Keyframes\Pe2\Gunner_Pe2s35Top_cntr.mkf","graphics\Characters\Keyframes\Pe2\Gunner_Pe2s35Top_cntr.ckf"
+	keyframes="graphics\Characters\Keyframes\Pe2\Gunner_Pe2s35Top_lft.mkf","graphics\Characters\Keyframes\Pe2\Gunner_Pe2s35Top_lft.ckf"
+	keyframes="graphics\Characters\Keyframes\Pe2\Gunner_Pe2s35Top_rgt.mkf","graphics\Characters\Keyframes\Pe2\Gunner_Pe2s35Top_rgt.ckf"
+	keyframes="graphics\Characters\Keyframes\Pe2\Gunner_Pe2s35rear_cntr.mkf","graphics\Characters\Keyframes\Pe2\Gunner_Pe2s35rear_cntr.ckf"
+	keyframes="graphics\Characters\Keyframes\Pe2\Gunner_Pe2s35rear_lft.mkf","graphics\Characters\Keyframes\Pe2\Gunner_Pe2s35rear_lft.ckf"
+	keyframes="graphics\Characters\Keyframes\Pe2\Gunner_Pe2s35rear_rgt.mkf","graphics\Characters\Keyframes\Pe2\Gunner_Pe2s35rear_rgt.ckf"
+	keyframes="graphics\Characters\Keyframes\Pilot_P39\Pilot_P39OnField.mkf","graphics\Characters\Keyframes\Pilot_P39\Pilot_P39OnField.ckf"
+	keyframes="graphics\Characters\Keyframes\B25D\CharB25DOnField.mkf","graphics\Characters\Keyframes\B25D\CharB25DOnField.ckf"
+[end]
 CloseSphere=0.0,0.65,0.0,0.7
 
 DefArg=-1,0.5

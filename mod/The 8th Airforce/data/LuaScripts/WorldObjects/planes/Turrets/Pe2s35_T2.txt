@@ -47,7 +47,7 @@ Script="LuaScripts\ObjectScripts\Planes\AirplaneTurret.sc"
 [end]
 
 [attach=0]
-	position = 0.2, 0.58, 0
+	position = 0.6, 0.7, 0
 	object = "LuaScripts/WorldObjects/Bots/BotGunner_Pe2s35rear_RUS43.txt"
 	rotation= 0, 0, 0
 [end]
