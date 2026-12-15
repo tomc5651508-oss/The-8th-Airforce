@@ -1,0 +1,57 @@
+Historical documents for the Pingus 8th AF launcher table. Collected 15 Dec 2026.
+All are scans of US Army Air Forces material. No AI images, no modern maps.
+
+A = "Eighth Air Force: Tactical Development, August 1942 - May 1945", prepared by the Eighth Air Force and the AAF
+    Evaluation Board (ETO), July 1945, drawn and reproduced by the 942nd Engineer Aviation Topographic Battalion,
+    US Army. Scan: Smithsonian Libraries. https://archive.org/details/EighthAirForce00
+    Licence: public domain. US Army work; the archive.org record says "Not in copyright. The Library affirms that this
+    work is in the public domain."
+    The book is from 1945; several pages show 1943 missions and formations.
+
+01_track_chart_schweinfurt_17aug1943.jpg | 3000 x 3298 px (scaled down from 3840 x 4222)
+  Track chart of the bombing mission to Schweinfurt, 17 Aug 1943, from the 306th Bombardment Group operations file.
+  Period document (1943).
+  https://commons.wikimedia.org/wiki/File:Track_Chart_of_Bombing_Mission_to_Schweinfurt_-_DPLA_-_f4f2ad5f56af021a8b97ad48032d5c51.jpg
+  War Department, Army Air Forces. National Archives Identifier 596346, Record Group 18.
+  Licence: public domain, US government work (Commons tag PD US).
+
+02_8thAF_report_cover_1945.jpg | 3000 x 2608 px (scaled down from 4242 x 3688)
+  Front cover of A, with the Eighth Air Force badge.
+  https://archive.org/details/EighthAirForce00/page/n6   Author and licence: see A.
+
+03_8thAF_confidential_title_sheet_1945.jpg | 3000 x 2608 px (scaled down from 4242 x 3688)
+  Typed title sheet of A with CONFIDENTIAL stamps and handwritten dates.
+  https://archive.org/details/EighthAirForce00/page/n10   Author and licence: see A.
+
+04_combat_wing_54_aircraft_1943.jpg | 3000 x 2583 px (scaled down from 4248 x 3658)
+  Diagram 7: combat wing of 54 aircraft, April to December 1943 (element, squadron, group and wing boxes).
+  https://archive.org/details/EighthAirForce00/page/n44   Author and licence: see A.
+
+05_group_assembly_areas_east_anglia.jpg | 3000 x 2567 px (scaled down from 3835 x 3281)
+  Map of the Eighth Air Force group assembly areas over East Anglia, used in overcast, by air division.
+  https://archive.org/details/EighthAirForce00/page/n59   Author and licence: see A.
+
+06_dispersion_to_airdromes_england.jpg | 3000 x 2583 px (scaled down from 4248 x 3657)
+  Map of the return to the individual airdromes, with bomb group numbers. From the 18 March 1945 Berlin mission.
+  https://archive.org/details/EighthAirForce00/page/n68   Author and licence: see A.
+
+07_mission_marienburg_anklam_9oct1943.jpg | 3000 x 2588 px (scaled down from 4248 x 3664)
+  Typed page with two route maps: mission to Marienburg and Anklam, 9 Oct 1943.
+  https://archive.org/details/EighthAirForce00/page/n142   Author and licence: see A.
+
+08_mission_schweinfurt_14oct1943.jpg | 3000 x 2588 px (scaled down from 4248 x 3664)
+  Typed page with two route maps: mission to Schweinfurt, 14 Oct 1943.
+  https://archive.org/details/EighthAirForce00/page/n146   Author and licence: see A.
+
+09_strike_photo_schweinfurt_14oct1943.jpg | 1460 x 2702 px
+  Strike photo: bombs from the first wave of B-17s falling on Schweinfurt, 14 Oct 1943.
+  https://commons.wikimedia.org/wiki/File:WWII_Schweinfurt_Raid.jpg
+  US Air Force. Licence: public domain, US government work (Commons tag PD US Army).
+
+10_b17_over_marienburg_9oct1943.jpg | 2716 x 2187 px
+  Photo of a B-17 above the burning Focke-Wulf plant at Marienburg, attack of 9 Oct 1943.
+  https://commons.wikimedia.org/wiki/File:8th_AF_Bombing_Marienburg.JPEG
+  Commons gives the author as unknown and the source as NARA file 208-YE-7.
+  Licence: public domain (Commons tag PD US Army).
+
+Not found: a scan of an original VIII Bomber Command field order with a clear public domain licence.
