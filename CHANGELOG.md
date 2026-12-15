@@ -46,3 +46,6 @@ INSTALLER / LAUNCHER
   card beside them opens buymeacoffee.com/pingu565.
 - Launcher music: every MP3/WAV in art\music plays in turn; NEXT TRACK and MUTE AUDIO buttons.
 - Taskbar shows the cap icon instead of Python's.
+- Game Settings tab (the binder tab at the bottom): IL-2's graphics settings from data\startup.cfg. Save changes
+  only those values and keeps the old ones (Undo last save); refuses while IL-2 runs. Auto optimise fills them in
+  from your graphics card for VR or flatscreen, Performance / Balance / Quality.
