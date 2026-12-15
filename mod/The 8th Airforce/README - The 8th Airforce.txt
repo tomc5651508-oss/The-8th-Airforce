@@ -1,4 +1,4 @@
-The 8th Airforce 1.6.18 - B-17E squadron for the Normandy and Bodenplatte careers
+The 8th Airforce 1.6.19 - B-17E squadron for the Normandy and Bodenplatte careers
 =======================================================================================
 
 PRIVATE BUILD. The B-17E exterior, cockpit, turret guns, crew seating and skins are the Jungle Hawks WT build
@@ -51,8 +51,10 @@ WHAT IT DOES
   - Fw 190s are no longer named Zero in the markers (Jungle Hawks was detected by mistake).
   1.6.11: Quick Mission Builder: up to 10 aircraft per flight (dogfight page, all four flights, all stock maps).
   Runway starts place at most 6 friendly aircraft per flight; air starts place all 10.
-  1.6.18: multiplayer fix: B-17 gunners (for example the top gunner) no longer float or sit out of place in multiplayer.
-  - SERVER ADMINS: the server must install this update too. Without it the fix does nothing for the players.
+  1.6.19: multiplayer: AI planes flown by the server now use this mod's AI, and server-flown B-17s the B-17 flight model.
+  Before, the server used the stock AI and the Pe-2 flight model.
+  - SERVER ADMINS: the server and every player must update together. Old and new versions do not match, and the
+    server kicks players who do not match.
     1. Put the same mod version on the server as the players have, and enable it there.
     2. Mods ON for the server: data\startup.cfg, section [KEY = system], modes = 1.
     3. Check bin\game\gbml.ini. The file in this update already has these lines. A server with a gbml.ini of its
@@ -63,10 +65,17 @@ WHAT IT DOES
          enabled=1
          [server_plugins]
          serverfiles=1
+         jhfm=1
+         bbai=1
     4. Restart DServer.exe.
-    5. The loader log in bin\game (gbml_server_log.txt or gbml_log.txt) must show "serverfiles 1.0.0 installed".
-  B-17s flown by the server (AI) still use the stock AI and the Pe-2 flight model. Tested offline only, not yet in a real
-  multiplayer session.
+    5. bin\game\gbml_server_log.txt must end with "server: 3 plugin(s) running, 0 refused or failed".
+    If the AI causes trouble on the server, set bbai=0 under [server_plugins]: the flight models stay on.
+  AI attacks out of the sun and sun glare in AI aiming stay off on the server. Tested offline only: the server program starts
+  with all three plugins. No mission was flown on a server.
+  1.6.19: B-17 default skin is now bare metal with blue cowlings; the olive one is still in the skin list as JH_B17E_Late_WT.
+  Not seen in game before release.
+  1.6.18: multiplayer fix: B-17 gunners (for example the top gunner) no longer float or sit out of place in multiplayer.
+  Server steps: see 1.6.19.
   1.6.17: six more loading screens (18 in all).
   1.6.17: AI B-17s do not dogfight any more. Out of formation and under attack they fly a wide gentle weave, and the AI
   rolls them more slowly. Not flown yet. Settings: bbai.ini [Raid] heavy_evade, the evade_ lines and heavy_roll_limit.
