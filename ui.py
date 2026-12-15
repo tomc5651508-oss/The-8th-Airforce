@@ -159,24 +159,64 @@ def minimise(root):
 
 
 class Music:
-    """menu music (art\\menu_music.wav, MP3-in-WAV) on a loop through Windows MCI; nothing plays when the file is not
-    there (none ships with this launcher yet)"""
-    def __init__(self, path):
-        self.path, self.open, self.playing = Path(path), False, False
+    """menu music on a loop through Windows MCI (mp3/wav; MCI can't play ogg). Plays every art\\music\\*.mp3 / *.wav
+    in name order, one after the other, then starts again; falls back to art\\menu_music.mp3/.wav. Nothing plays when
+    there is no file."""
+    def __init__(self, folder, schedule=None):
+        folder = Path(folder)
+        self.tracks = sorted(p for p in (folder / "music").glob("*") if p.suffix.lower() in (".mp3", ".wav")) \
+            if (folder / "music").is_dir() else []
+        if not self.tracks:
+            self.tracks = [p for p in (folder / "menu_music.mp3", folder / "menu_music.wav") if p.exists()][:1]
+        self.i, self.open, self.playing, self.schedule, self.gen = 0, False, False, schedule, 0
 
-    def _mci(self, cmd):
+    @property
+    def path(self):                              # kept for callers that test music.path.exists()
+        return self.tracks[self.i] if self.tracks else Path("__no_music__")
+
+    def name(self):
+        return self.path.stem if self.tracks else ""
+
+    def _mci(self, cmd, want=False):
         if os.name != "nt":
-            return 1
+            return (1, "") if want else 1
         import ctypes
+        if want:
+            buf = ctypes.create_unicode_buffer(64)
+            r = ctypes.windll.winmm.mciSendStringW(cmd, buf, 64, 0)
+            return r, buf.value
         return ctypes.windll.winmm.mciSendStringW(cmd, None, 0, 0)
 
     def play(self):
-        if self.playing or not self.path.exists():
+        if self.playing or not self.tracks:
             return
         if not self.open:
             self.open = self._mci(f'open "{self.path}" type mpegvideo alias jhmusic') == 0
-        if self.open and self._mci("play jhmusic from 0 repeat") == 0:
+        if self.open and self._mci("play jhmusic from 0" if len(self.tracks) > 1 else "play jhmusic from 0 repeat") == 0:
             self.playing = True
+            if len(self.tracks) > 1 and self.schedule:
+                self.gen += 1                    # one watcher per play(): older ones see a stale gen and stop
+                g = self.gen
+                self.schedule(1500, lambda: self._watch(g))
+
+    def _watch(self, g):
+        """next track when this one has ended"""
+        if not self.playing or g != self.gen:
+            return
+        r, mode = self._mci("status jhmusic mode", want=True)
+        if r == 0 and mode.strip().lower() == "stopped":
+            self.next()
+        elif self.schedule:
+            self.schedule(1500, lambda: self._watch(g))
+
+    def next(self):
+        if not self.tracks:
+            return
+        was = self.playing or not self.open
+        self.close()
+        self.i = (self.i + 1) % len(self.tracks)
+        if was:
+            self.play()
 
     def stop(self):
         if self.open:
@@ -187,6 +227,15 @@ class Music:
         if self.open:
             self._mci("close jhmusic")
         self.open = self.playing = False
+
+
+POSTERS = (  # rotating poster bottom right: key (art\\poster_<key>.png), link
+    ("support", "https://buymeacoffee.com/pingu565"),
+    ("jh", "https://github.com/tomc5651508-oss/Jungle-Hawks-v2.5"),
+    ("impactfx", "https://github.com/tomc5651508-oss/JH-Vanilla-ImpactFX"),
+    ("bbai", "https://github.com/tomc5651508-oss/JH-Vanilla-BetterBoxAI"),
+    ("sound", "https://github.com/tomc5651508-oss/JH-Vanilla-HeavyGunSounds"),
+)
 
 
 def short(p, n=44):
@@ -218,7 +267,9 @@ def run():
     imgs["plugins"] = art("desk_plugins.png") or imgs["settings"]
     imgs.update({k: art(f"{k}.png") for k in ("b_big", "b_mid", "b_small", "b_tiny", "b_foot", "plate_big", "plate_big_hover", "poster_support",
                                                 "poster_support_hover")})
-    music = Music(J.HERE / "art" / "menu_music.wav")
+    for k, _u in POSTERS:                        # "More from Pingu" posters (rotate with the support poster)
+        imgs.update({f"poster_{k}": art(f"poster_{k}.png"), f"poster_{k}_hover": art(f"poster_{k}_hover.png")})
+    music = Music(J.HERE / "art", schedule=lambda ms, f: root.after(ms, f))
     if not saved.get("_muted") and "--shot" not in sys.argv:
         music.play()
     bg = c.create_image(0, 0, image=imgs["play"], anchor="nw")
@@ -365,7 +416,7 @@ def run():
 
     def warbonds():
         """bottom right on every tab: the support poster (the whole poster is the link, grows a little on hover) and,
-        under it, MUTE AUDIO when there is menu music (art\\menu_music.wav)"""
+        under it, MUTE AUDIO when there is menu music (art\\music\\*.mp3 or art\\menu_music.mp3)"""
         cx, by = W - 108, H - 58                 # poster centre x, poster bottom y
         if view.get("poster_small"):             # minimised: just a SUPPORT PINGU button (+ opens the poster again)
             sp = btn("b_small", W - 208, H - 88, "SUPPORT PINGU", open_support, size=12)
@@ -377,13 +428,25 @@ def run():
                 c.tag_bind(it, "<Enter>", lambda e: c.config(cursor="hand2"))
                 c.tag_bind(it, "<Leave>", lambda e: c.config(cursor=""))
         else:
-            po = add(c.create_image(cx, by, image=imgs["poster_support"], anchor="s", tags=("ui_poster",)))
-            c.tag_bind(po, "<Enter>", lambda e: (c.config(cursor="hand2"),
-                                                 c.itemconfig(po, image=imgs["poster_support_hover"]),
-                                                 c.coords(po, cx, by + 6)))
-            c.tag_bind(po, "<Leave>", lambda e: (c.config(cursor=""), c.itemconfig(po, image=imgs["poster_support"]),
-                                                 c.coords(po, cx, by)))
-            c.tag_bind(po, "<Button-1>", lambda e: open_support())
+            key = POSTERS[view.get("poster_i", 0) % len(POSTERS)][0]
+            po = add(c.create_image(cx, by, image=imgs[f"poster_{key}"], anchor="s", tags=("ui_poster",)))
+            pv["item"], pv["hover"] = po, False
+            def p_enter(e):
+                pv["hover"] = True
+                c.config(cursor="hand2")
+                if not pv["flip"]:
+                    c.itemconfig(po, image=imgs[f"poster_{poster_key()}_hover"])
+                    c.coords(po, cx, by + 6)
+            def p_leave(e):
+                pv["hover"] = False
+                c.config(cursor="")
+                if not pv["flip"]:
+                    c.itemconfig(po, image=imgs[f"poster_{poster_key()}"])
+                    c.coords(po, cx, by)
+            c.tag_bind(po, "<Enter>", p_enter)
+            c.tag_bind(po, "<Leave>", p_leave)
+            c.tag_bind(po, "<Button-1>", lambda e: __import__("webbrowser").open(dict(POSTERS)[poster_key()]))
+            poster_timer(cx, by)
             top = by - imgs["poster_support"].height()           # small minimise box on the poster's top-right corner
             mx = cx + imgs["poster_support"].width() // 2 - 12
             box = add(c.create_rectangle(mx - 9, top + 3, mx + 9, top + 21, fill="#1a120a", outline=CHALK,
@@ -398,6 +461,69 @@ def run():
             return
         muted = bool(J.load_json(J.STATE, {}).get("_muted"))
         btn("b_small", W - 208, H - 46, "UNMUTE AUDIO" if muted else "MUTE AUDIO", toggle_mute, size=12)
+        if len(music.tracks) > 1 and not muted:  # several tracks: NEXT TRACK under the poster, track name beside it
+            btn("b_small", W - 418, H - 46, "NEXT TRACK", lambda: (music.next(), show(view["tab"])), size=12)
+
+    pv = {"item": None, "after": None, "flip": False, "hover": False, "frames": {}}
+
+    def poster_key():
+        return POSTERS[view.get("poster_i", 0) % len(POSTERS)][0]
+
+    def squash(key, n):
+        """the poster squeezed sideways to 1/n of its width (a flip frame); cached"""
+        k = (key, n)
+        if k not in pv["frames"]:
+            pv["frames"][k] = imgs[f"poster_{key}"].subsample(n, 1)
+        return pv["frames"][k]
+
+    def poster_timer(cx, by):
+        """every 5 s the poster turns over to the next one, with a page sound (Pingu 15 Dec 2026)"""
+        if pv["after"]:
+            try:
+                root.after_cancel(pv["after"])
+            except tk.TclError:
+                pass
+        pv["flip"] = False
+        pv["after"] = root.after(5000, lambda: poster_flip(cx, by))
+
+    def poster_flip(cx, by):
+        po = pv["item"]
+        pv["after"] = None
+        if po is None or not c.find_withtag("ui_poster") or view.get("poster_small"):
+            return
+        if pv["hover"]:                          # don't turn the page under the mouse; try again later
+            pv["after"] = root.after(5000, lambda: poster_flip(cx, by))
+            return
+        old = poster_key()
+        view["poster_i"] = (view.get("poster_i", 0) + 1) % len(POSTERS)
+        new = poster_key()
+        page_sound()
+        pv["flip"] = True
+        steps = [(old, 2), (old, 4), (old, 10), (new, 10), (new, 4), (new, 2)]
+        def frame(i):
+            if pv["item"] is not po or not c.find_withtag("ui_poster"):
+                pv["flip"] = False
+                return
+            if i < len(steps):
+                c.itemconfig(po, image=squash(*steps[i]))
+                c.coords(po, cx, by)
+                root.after(45, lambda: frame(i + 1))
+            else:
+                c.itemconfig(po, image=imgs[f"poster_{new}_hover" if pv["hover"] else f"poster_{new}"])
+                c.coords(po, cx, by + 6 if pv["hover"] else by)
+                poster_timer(cx, by)
+        frame(0)
+
+    def page_sound():
+        """art\\page_flip.wav, asynchronously, not when the launcher audio is muted"""
+        wav = J.HERE / "art" / "page_flip.wav"
+        if os.name != "nt" or not wav.exists() or J.load_json(J.STATE, {}).get("_muted"):
+            return
+        try:
+            import winsound
+            winsound.PlaySound(str(wav), winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT)
+        except Exception:
+            pass
 
     def toggle_mute():
         s = J.load_json(J.STATE, {})

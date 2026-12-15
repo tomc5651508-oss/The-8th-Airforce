@@ -180,6 +180,58 @@ def poster(eighth):
     return p, hov
 
 
+MORE = (  # "More from Pingu" posters (Pingu 15 Dec 2026): key, JH README picture, title, line 1, line 2
+    ("jh", "zero-beach.jpg", "JUNGLE HAWKS", "The Pacific war", "built into IL-2"),
+    ("impactfx", "fx-fireball.jpg", "IMPACT FX", "Fire, smoke and hits", "for the stock game"),
+    ("bbai", "ai-formation.jpg", "BETTER BOX AI", "AI that flies", "as a flight"),
+    ("sound", "guns-tracer.jpg", "SOUND REWORK", "Guns and engines", "you can feel"),
+)
+
+
+def more_poster(pic_path, title, l1, l2):
+    """a "More from Pingu" poster, same size and paper as the support poster"""
+    pw, ph = 160, 220
+    p = Image.new("RGB", (pw, ph), (236, 226, 200))
+    d = ImageDraw.Draw(p)
+    d.rectangle((0, 0, pw, 22), fill=(30, 50, 110))
+    d.text((pw // 2 - 12, 11), "MORE FROM PINGU", font=ImageFont.truetype(FONT_B, 12), fill=(245, 238, 220), anchor="mm")
+    pic = ImageOps.fit(Image.open(pic_path).convert("RGB"), (pw, 112), Image.LANCZOS)
+    p.paste(ImageEnhance.Color(pic).enhance(0.8), (0, 22))
+    d.rectangle((0, 134, pw, 138), fill=(178, 34, 34))
+    d.text((pw // 2, 156), title, font=ImageFont.truetype(FONT_B, 16), fill=(30, 30, 30), anchor="mm")
+    f = ImageFont.truetype(FONT_BI, 12)
+    d.text((pw // 2, 178), l1, font=f, fill=(60, 45, 30), anchor="mm")
+    d.text((pw // 2, 193), l2, font=f, fill=(60, 45, 30), anchor="mm")
+    d.text((pw // 2, 210), "CLICK TO SEE IT", font=ImageFont.truetype(FONT_B, 9), fill=(170, 28, 20), anchor="mm")
+    d.rectangle((0, 0, pw - 1, ph - 1), outline=(120, 100, 70))
+    return p, p.resize((172, 236), Image.LANCZOS)
+
+
+def page_sound(path, rate=22050):
+    """a short paper page-turn: filtered noise with a quick swell and a soft slap at the end; made here (no recording,
+    nothing to license)"""
+    import struct
+    import wave
+    rnd = random.Random(15)
+    n = int(rate * 0.42)
+    out, lp, lp2 = [], 0.0, 0.0
+    for i in range(n):
+        t = i / n
+        env = (t / 0.55) ** 1.6 if t < 0.55 else max(0.0, 1 - (t - 0.55) / 0.45) ** 2.2
+        x = rnd.uniform(-1, 1)
+        lp += 0.35 * (x - lp)                      # rustle: low-passed noise
+        lp2 += 0.08 * (lp - lp2)
+        v = (lp - lp2) * env * 0.9
+        if 0.78 < t < 0.84:                        # the page settling
+            v += rnd.uniform(-1, 1) * 0.5 * (1 - abs(t - 0.81) / 0.03)
+        out.append(max(-1.0, min(1.0, v)))
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(b"".join(struct.pack("<h", int(v * 30000)) for v in out))
+
+
 def icon(cap_png, out):
     c = Image.open(cap_png).convert("RGBA")
     c = c.crop(c.split()[3].getbbox())
@@ -208,6 +260,11 @@ def main():
     p, hov = poster(eighth)
     p.save(out / "poster_support.png", optimize=True)
     hov.save(out / "poster_support_hover.png", optimize=True)
+    for key, pic, title, l1, l2 in MORE:
+        p, hov = more_poster(jh.parent / "docs" / "images" / pic, title, l1, l2)
+        p.save(out / f"poster_{key}.png", optimize=True)
+        hov.save(out / f"poster_{key}_hover.png", optimize=True)
+    page_sound(out / "page_flip.wav")
     # art\m8_launch.ico is not made here any more: Pingu's own cap picture + the red 8th (tools\mkicon.py)
     cap(cap_png, 160).save(out / "cap_logo.png", optimize=True)
     print("art written to", out)
