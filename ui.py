@@ -463,48 +463,50 @@ def run():
                               fill="#4a3a26"))
         pb = plate_btn(56, 252, "PLAY SINGLEPLAYER", start_play)
         mpb = plate_btn(56, 314, "PLAY MULTIPLAYER", lambda: start_play(multiplayer=True))
-        ub = btn("b_small", 56, 382, "Unload", do_unload, size=12)
-        vb = btn("b_small", 264, 382, "Revert to vanilla", do_vanilla, size=12, ink=PEN_RED)
-        mb = btn("b_small", 56, 424, "Open MODS folder", open_mods, size=12)
-        btn("b_tiny", 264, 425, "Changelog", show_changelog, size=11)
+        # the side column on the right of the wide sheet (Pingu 15 Dec): the smaller buttons, top to bottom
+        CX = 496
+        cb = btn("b_small", CX, 254, "Choose mods", choose_mods, size=12)
+        mb = btn("b_small", CX, 296, "Open MODS folder", open_mods, size=12)
+        btn("b_small", CX, 338, "Changelog", show_changelog, size=12)
+        ub = btn("b_small", CX, 422, "Unload", do_unload, size=12)
+        vb = btn("b_small", CX, 464, "Revert to vanilla", do_vanilla, size=12, ink=PEN_RED)
         radio = ok and J.jhradio_on(g)                 # jhradio=1 in gbml.ini
         ring = PEN_GREEN if srs["on"] else PEN_ORANGE if radio else None
         if ring:                                       # orange = plugin on, green = SRS client running
-            x0, y0, x1, y1, r = 375, 420, 495, 464, 14
+            x0, y0, x1, y1, r = CX - 4, 376, CX + 204, 420, 14
             add(c.create_polygon(x0 + r, y0, x1 - r, y0, x1, y0, x1, y0 + r, x1, y1 - r, x1, y1, x1 - r, y1,
                                  x0 + r, y1, x0, y1, x0, y1 - r, x0, y0 + r, x0, y0, smooth=True, fill="",
                                  outline=ring, width=3))
         srs_cur = J.srs_status(g if ok else None)[2]     # riaanjutte's SRS installed: Start it, else Get it
         if srs_cur:
-            sb_ = btn("b_tiny", 380, 425, "SRS on" if srs["on"] else "Start SRS", start_srs, size=11,
+            sb_ = btn("b_small", CX, 380, "SRS on" if srs["on"] else "Start SRS", start_srs, size=12,
                       ink=PEN_GREEN if srs["on"] else PEN)
             sb_.enable(ok)
         else:
-            sb_ = btn("b_tiny", 380, 425, "Get new SRS" if srs["on"] else "Get SRS", get_srs, size=11, ink=PEN_ORANGE)
+            sb_ = btn("b_small", CX, 380, "Get new SRS" if srs["on"] else "Get SRS", get_srs, size=12, ink=PEN_ORANGE)
             sb_.enable(not srs_job["on"])
-        cb = btn("b_tiny", 386, 254, "Choose mods", choose_mods, size=10)
         cb.enable(ok and not playing["on"])
         pb.enable(ok and not bad and not playing["on"])
         mpb.enable(ok and not bad and not playing["on"])
         ub.enable(bool(on) and not playing["on"])
         vb.enable(ok and not playing["on"])
         mb.enable(ok)
-        tick(60, 484, keep, "Keep the mods mounted when IL-2 closes", keep_toggle, font=(SERIF, 11, "bold"))
+        tick(60, 396, keep, "Keep the mods mounted when IL-2 closes", keep_toggle, font=(SERIF, 11, "bold"))
         vr_on = bool(J.load_json(J.STATE, {}).get("_vr"))
-        tick(394, 302, vr_on, "VR", vr_toggle, font=(SERIF, 16, "bold"))
-        rl = add(c.create_text(394, 324, anchor="nw", font=(SERIF, 9, "bold underline"), fill="#4a3a26",
+        tick(CX + 4, 528, vr_on, "VR", vr_toggle, font=(SERIF, 16, "bold"))
+        rl = add(c.create_text(CX + 70, 528, anchor="w", font=(SERIF, 9, "bold underline"), fill="#4a3a26",
                                text={"openxr": "OpenXR", "steamvr": "SteamVR"}.get(J.vr_runtime(), "Auto")))
         c.tag_bind(rl, "<Button-1>", lambda e: show("settings"))
         c.tag_bind(rl, "<Enter>", lambda e: c.config(cursor="hand2"))
         c.tag_bind(rl, "<Leave>", lambda e: c.config(cursor=""))
         last = J.load_json(J.STATE, {}).get("_last_mp_checks") or []
         fails = [t for ok_, t in last if ok_ is False]
-        add(c.create_text(56, 504, anchor="nw", font=(SERIF, 9), fill="#4a3a26", width=410,
+        add(c.create_text(56, 424, anchor="nw", font=(SERIF, 9), fill="#4a3a26", width=410,
                           text="Play Multiplayer sets the 8th's online plugin lines in the mounted gbml.ini, refuses to "
                                "start when the game holds old loader or plugin files, and checks the game's log once "
                                "IL-2 runs. Same MODS folder, logs and backups as JSGME."))
         if last:
-            add(c.create_text(56, 556, anchor="nw", font=(SERIF, 9, "bold"), width=410,
+            add(c.create_text(56, 490, anchor="nw", font=(SERIF, 9, "bold"), width=410,
                               fill=PEN_RED if fails else PEN_GREEN,
                               text=("Last multiplayer check: FAIL - " + fails[0][:110]) if fails else
                                    f"Last multiplayer check: {sum(1 for o, _ in last if o)} OK, no FAIL"))
@@ -975,7 +977,7 @@ def run():
         base_ = [x for x in comps if x.get("group") == "base"][:1]
         groups = (("The 8th Airforce", base_, PEN),
                   ("Add-ons", [x for x in comps if x.get("group") in ("vanilla", "addon")], PEN_RED))
-        add(c.create_text(480, 80, anchor="e", font=(SERIF, 10, "bold italic"), fill="#4a3a26",
+        add(c.create_text(690, 102, anchor="e", font=(SERIF, 10, "bold italic"), fill="#4a3a26",
                           text="✔ = update with UPDATE TICKED"))
         y = 100
         for gi, (title, items, ink) in enumerate(groups):
@@ -988,14 +990,14 @@ def run():
                     sel[comp["id"]] = st.startswith("Installed")
                 tick(56, y, sel.get(comp["id"]), comp["name"], lambda i=comp["id"]: toggle(i))
                 if comp.get("credits"):
-                    small_btn(480, y - 5, "Credits", lambda x=comp: show_credits(x), ink=PEN)
+                    small_btn(690, y - 5, "Credits", lambda x=comp: show_credits(x), ink=PEN)
                 col = PEN_GREEN if st == "Installed" else PEN_ORANGE if "Update" in st else PEN_RED if "Waiting" in st \
                     else "#6a5640"
                 add(c.create_text(82, y + 18, anchor="w", font=("Courier New", 10, "bold"), fill=col,
                                   text=st + (f" - {comp['size']}, needs {comp['needs']}"
                                              if comp.get("needs") and st.startswith("Not installed") else "")))
                 if inst.game and st.startswith("Installed") and inst.installed_folders(comp):
-                    small_btn(480, y + 17, "Uninstall", lambda x=comp: do_uninstall(x),
+                    small_btn(690, y + 17, "Uninstall", lambda x=comp: do_uninstall(x),
                               enabled=not playing["on"] and not view.get("busy"))
                 y += pitch
             if gi == 0:
@@ -1041,7 +1043,7 @@ def run():
         else:
             st, col, label = "Not installed", "#6a5640", "Get SRS"
         add(c.create_text(82, y + 18, text=st, anchor="w", font=("Courier New", 10, "bold"), fill=col))
-        small_btn(480, y + 17, label, get_srs, ink=PEN_GREEN, enabled=not srs_job["on"])
+        small_btn(690, y + 17, label, get_srs, ink=PEN_GREEN, enabled=not srs_job["on"])
 
     other_job = {"on": False}                          # the Jungle Hawks launcher is downloading
 
@@ -1066,7 +1068,7 @@ def run():
         else:
             st, col, label, fn = "Not on this PC", "#6a5640", "Get", get_other
         add(c.create_text(82, y + 18, text=st, anchor="w", font=("Courier New", 10, "bold"), fill=col))
-        small_btn(480, y + 17, label, fn, ink=PEN_GREEN, enabled=not other_job["on"])
+        small_btn(690, y + 17, label, fn, ink=PEN_GREEN, enabled=not other_job["on"])
 
     def other_say(m, bad=False):
         inst_msg.update(text=m, bad=bad)

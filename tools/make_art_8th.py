@@ -8,7 +8,6 @@ poster_support(_hover).png, m8_launch.ico, cap_logo.png) from:
 Developer tool (Pillow). usage: python -I make_art_8th.py --jh .. --eighth .. --cap .. --out ..
 """
 import argparse
-import math
 import random
 from pathlib import Path
 
@@ -105,30 +104,46 @@ def map_card(eighth, size, angle):
     return shadow(card.rotate(angle, expand=True, resample=Image.BICUBIC), alpha=100)
 
 
+PAPER_R = 716          # right edge of the paper on the Play / Install desks (Pingu 15 Dec: reach past the last tab and
+                       # leave room for a column of buttons down the right side of the sheet)
+
+
+def wide_sheet(jh, right):
+    """the paper sheet with its binder underlay, cut from the Jungle Hawks Settings desk (one full-width sheet: paper
+    x 22-977, y 62-603, binder underlay to x ~991, y ~620) and narrowed so the paper ends at x = right: the left part
+    is kept and the sheet's own right edge (last 60 px of paper + binder edge) moved in. -> RGBA layer for (12, 60)"""
+    blk = Image.open(jh / "desk_settings.png").convert("RGBA").crop((12, 60, 996, 624))
+    cut = 977 - 12 - 60                      # where the kept right edge starts in the block
+    left_w = right - 12 - 60
+    out = Image.new("RGBA", (left_w + blk.width - cut, blk.height), (0, 0, 0, 0))
+    out.paste(blk.crop((0, 0, left_w, blk.height)), (0, 0))
+    out.paste(blk.crop((cut, 0, blk.width, blk.height)), (left_w, 0))
+    m = Image.new("L", out.size, 0)          # the binder's rounded outline; the wood around it comes from the desk
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, out.width - 1 - (blk.width - (991 - 12)), out.height - 5), 8, fill=255)
+    out.putalpha(m)
+    return out
+
+
 def desk(jh, eighth, cap_png, which):
+    """Play / Install desk: one wood surface across the whole window (no seam), the wide paper sheet on the left, the
+    8th's photos, logo and Pingu's cap on the right"""
     base = Image.open(jh / "desk_install.png").convert("RGB")
-    clean_right = wood_fill(base, 614)
-    img = clean_right.copy()
-    img = binder_fix(img, 112, 334)
-    img = binder_fix(img, 424, 600, clean=(330, 400))
-    img = img.convert("RGBA")
-    # the sheet stays exactly as in the Jungle Hawks desk (x < 494); only the binder edge and the right side change
-    left = Image.open(jh / "desk_install.png").convert("RGBA").crop((0, 0, 494, H))
-    img.alpha_composite(left, (0, 0))
+    img = wood_fill(base, 0).convert("RGBA")
+    img.alpha_composite(wide_sheet(jh, PAPER_R), (12, 60))
     ld = eighth / "loading"
     if which == "play":
-        place(img, map_card(eighth, (330, 280), 4), 600, 120)
-        place(img, photo(ld / "01.png", (760, 260, 1920, 1000), (300, 194), -4), 660, 196)
-        place(img, photo(ld / "15.png", (680, 300, 1920, 1035), (250, 148), 5), 520, 318)
-        place(img, photo(ld / "05.png", (760, 280, 1920, 1000), (250, 156), -6), 742, 352)
-        place(img, shadow(cap(cap_png, 150), (4, 6), 5, 110), 604, 500)
-        lg = logo(eighth, 300)
-        place(img, shadow(lg, (3, 4), 4, 140), 682, 14)
+        lg = logo(eighth, 262)
+        place(img, shadow(lg, (3, 4), 4, 140), 728, 8)
+        place(img, map_card(eighth, (230, 250), 4), 724, 104)
+        place(img, photo(ld / "01.png", (760, 260, 1920, 1000), (206, 134), -4), 752, 196)
+        place(img, photo(ld / "15.png", (680, 300, 1920, 1035), (190, 112), 5), 712, 352)
+        place(img, shadow(cap(cap_png, 120), (4, 6), 5, 110), 690, 520)
     elif which == "install":
-        place(img, photo(ld / "10.png", (680, 350, 1920, 1080), (260, 156), 4), 560, 110)
-        place(img, photo(ld / "14.png", (0, 330, 1300, 1052), (252, 140), -5), 712, 288)
-        place(img, shadow(cap(cap_png, 136), (4, 6), 5, 110), 820, 150)
-        place(img, photo(ld / "12.png", (640, 350, 1920, 1080), (220, 126), 3), 548, 402)
+        lg = logo(eighth, 262)
+        place(img, shadow(lg, (3, 4), 4, 140), 728, 8)
+        place(img, photo(ld / "10.png", (680, 350, 1920, 1080), (220, 132), 4), 722, 112)
+        place(img, photo(ld / "14.png", (0, 330, 1300, 1052), (206, 116), -5), 728, 262)
+        place(img, shadow(cap(cap_png, 120), (4, 6), 5, 110), 690, 520)
     return img.convert("RGB")
 
 
@@ -193,7 +208,7 @@ def main():
     p, hov = poster(eighth)
     p.save(out / "poster_support.png", optimize=True)
     hov.save(out / "poster_support_hover.png", optimize=True)
-    icon(cap_png, out / "m8_launch.ico")
+    # art\m8_launch.ico is not made here any more: Pingu's own cap picture + the red 8th (tools\mkicon.py)
     cap(cap_png, 160).save(out / "cap_logo.png", optimize=True)
     print("art written to", out)
 
