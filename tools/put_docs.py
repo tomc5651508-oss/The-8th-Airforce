@@ -3,7 +3,7 @@
     python tools\\put_docs.py <folder with the documents>
 
 Needs only Pillow. Reads tools\\desk_layers\\desk_play_under.png (wood, sheet, logo) and desk_play_over.png
-(the photo and the cap, transparent elsewhere), lays the documents in DOCS between them as old prints, writes
+(the photo, transparent elsewhere), lays the documents in DOCS between them as old prints, writes
 art\\desk_play.png, and copies small copies of the documents into art\\docs (with art\\docs\\SOURCES.txt from the
 folder, if it has one). All documents are public domain; their sources are in SOURCES.txt.
 """

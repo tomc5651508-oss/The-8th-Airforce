@@ -124,7 +124,6 @@ def desk(jh, eighth, cap_png, which):
         under = img.copy()
         over = Image.new("RGBA", img.size, (0, 0, 0, 0))
         place(over, photo(ld / "15.png", (680, 300, 1920, 1035), (190, 112), 5), 712, 352)
-        place(over, shadow(cap(cap_png, 120), (4, 6), 5, 110), 690, 520)
         img.alpha_composite(over)
         return img.convert("RGB"), under.convert("RGB"), over
     elif which == "install":
@@ -132,7 +131,6 @@ def desk(jh, eighth, cap_png, which):
         place(img, shadow(lg, (3, 4), 4, 140), 728, 8)
         place(img, photo(ld / "10.png", (680, 350, 1920, 1080), (220, 132), 4), 722, 112)
         place(img, photo(ld / "14.png", (0, 330, 1300, 1052), (206, 116), -5), 728, 262)
-        place(img, shadow(cap(cap_png, 120), (4, 6), 5, 110), 690, 520)
     return img.convert("RGB"), None, None
 
 
