@@ -229,13 +229,10 @@ class Music:
         self.open = self.playing = False
 
 
-POSTERS = (  # rotating poster bottom right: key (art\\poster_<key>.png), link
-    ("support", "https://buymeacoffee.com/pingu565"),
-    ("jh", "https://github.com/tomc5651508-oss/Jungle-Hawks-v2.5"),
-    ("impactfx", "https://github.com/tomc5651508-oss/JH-Vanilla-ImpactFX"),
-    ("bbai", "https://github.com/tomc5651508-oss/JH-Vanilla-BetterBoxAI"),
-    ("sound", "https://github.com/tomc5651508-oss/JH-Vanilla-HeavyGunSounds"),
-)
+MOD_CARDS = ("jh", "impactfx", "bbai", "sound")   # "More from Pingu" cards (art\\poster_<key>.png + _big.png);
+# a click opens the installer: Impact FX is on this launcher's Install page, the others install from the Jungle Hawks
+# launcher (Pingu 15 Dec 2026)
+DONATE_ANGLES = (-9, 9, -6, 6, -3, 3)        # rattle frames art\\donate_r<angle>.png
 
 
 def short(p, n=44):
@@ -247,6 +244,12 @@ def run():
     cfg = J.load_json(J.HERE / "components.json", {})
     comps = cfg.get("components", [])
     saved = J.load_json(J.STATE, {})
+    if os.name == "nt":                          # own taskbar identity: without it Windows groups the window under
+        try:                                     # pythonw.exe and shows the Python icon (Pingu 15 Dec 2026)
+            import ctypes
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Pingu.8thAF.Launcher")
+        except Exception as e:  # noqa: BLE001
+            J.log(f"taskbar id: {e}")
     root = tk.Tk()
     root.title(J.APP_NAME)
     root.resizable(False, False)
@@ -258,7 +261,7 @@ def run():
     ico = J.HERE / "art" / "m8_launch.ico"
     if ico.exists():
         try:
-            root.iconbitmap(str(ico))
+            root.iconbitmap(default=str(ico))    # default= also covers the launch window and dialogs
         except tk.TclError:
             pass
     c = tk.Canvas(root, width=W, height=H, highlightthickness=0, bg="#2a1a10")
@@ -267,8 +270,10 @@ def run():
     imgs["plugins"] = art("desk_plugins.png") or imgs["settings"]
     imgs.update({k: art(f"{k}.png") for k in ("b_big", "b_mid", "b_small", "b_tiny", "b_foot", "plate_big", "plate_big_hover", "poster_support",
                                                 "poster_support_hover")})
-    for k, _u in POSTERS:                        # "More from Pingu" posters (rotate with the support poster)
-        imgs.update({f"poster_{k}": art(f"poster_{k}.png"), f"poster_{k}_hover": art(f"poster_{k}_hover.png")})
+    for k in MOD_CARDS:                          # mod cards, normal + mouse-over size
+        imgs.update({f"poster_{k}": art(f"poster_{k}.png"), f"poster_{k}_big": art(f"poster_{k}_big.png")})
+    imgs.update({k: art(f"{k}.png") for k in ("donate", "donate_hover")})
+    imgs.update({f"donate_r{a:+d}": art(f"donate_r{a:+d}.png") for a in DONATE_ANGLES})
     music = Music(J.HERE / "art", schedule=lambda ms, f: root.after(ms, f))
     if not saved.get("_muted") and "--shot" not in sys.argv:
         music.play()
@@ -415,10 +420,14 @@ def run():
         warbonds()
 
     def warbonds():
-        """bottom right on every tab: the support poster (the whole poster is the link, grows a little on hover) and,
-        under it, MUTE AUDIO when there is menu music (art\\music\\*.mp3 or art\\menu_music.mp3)"""
-        cx, by = W - 108, H - 58                 # poster centre x, poster bottom y
-        if view.get("poster_small"):             # minimised: just a SUPPORT PINGU button (+ opens the poster again)
+        """bottom right on every tab: the "More from Pingu" mod card (turns over every 5 s, arrows flip it by hand,
+        much larger under the mouse, a click opens the installer), the small support card beside it (falls out and
+        rattles the first time, then lies still) and, under them, MUTE AUDIO when there is music"""
+        pv["gen"] += 1
+        gen = pv["gen"]
+        cx, by = W - 108, H - 58                 # mod card bottom centre (card 160x220: x 812-972, y 362-582)
+        if view.get("poster_small"):             # minimised: just a SUPPORT PINGU button (+ opens the cards again)
+            pv["item"] = None
             sp = btn("b_small", W - 208, H - 88, "SUPPORT PINGU", open_support, size=12)
             c.itemconfig(sp.tx, fill=PEN_RED)
             bx = add(c.create_rectangle(W - 230, H - 79, W - 212, H - 61, fill="#1a120a", outline=CHALK))
@@ -428,27 +437,12 @@ def run():
                 c.tag_bind(it, "<Enter>", lambda e: c.config(cursor="hand2"))
                 c.tag_bind(it, "<Leave>", lambda e: c.config(cursor=""))
         else:
-            key = POSTERS[view.get("poster_i", 0) % len(POSTERS)][0]
-            po = add(c.create_image(cx, by, image=imgs[f"poster_{key}"], anchor="s", tags=("ui_poster",)))
-            pv["item"], pv["hover"] = po, False
-            def p_enter(e):
-                pv["hover"] = True
-                c.config(cursor="hand2")
-                if not pv["flip"]:
-                    c.itemconfig(po, image=imgs[f"poster_{poster_key()}_hover"])
-                    c.coords(po, cx, by + 6)
-            def p_leave(e):
-                pv["hover"] = False
-                c.config(cursor="")
-                if not pv["flip"]:
-                    c.itemconfig(po, image=imgs[f"poster_{poster_key()}"])
-                    c.coords(po, cx, by)
-            c.tag_bind(po, "<Enter>", p_enter)
-            c.tag_bind(po, "<Leave>", p_leave)
-            c.tag_bind(po, "<Button-1>", lambda e: __import__("webbrowser").open(dict(POSTERS)[poster_key()]))
-            poster_timer(cx, by)
-            top = by - imgs["poster_support"].height()           # small minimise box on the poster's top-right corner
-            mx = cx + imgs["poster_support"].width() // 2 - 12
+            donate_card(gen)
+            arrows(cx, by)
+            po = add(c.create_image(cx, by, image=imgs[f"poster_{poster_key()}"], anchor="s", tags=("ui_poster",)))
+            pv["item"], pv["hover"], pv["flip"] = po, False, False
+            top = by - imgs[f"poster_{poster_key()}"].height()   # small minimise box on the card's top-right corner
+            mx = cx + 80 - 12
             box = add(c.create_rectangle(mx - 9, top + 3, mx + 9, top + 21, fill="#1a120a", outline=CHALK,
                                          tags=("ui_pmin",)))
             mn = add(c.create_text(mx, top + 11, text="–", font=("Segoe UI", 10, "bold"), fill=CHALK,
@@ -457,49 +451,103 @@ def run():
                 c.tag_bind(it, "<Button-1>", lambda e: (view.__setitem__("poster_small", True), show(view["tab"])))
                 c.tag_bind(it, "<Enter>", lambda e: c.config(cursor="hand2"))
                 c.tag_bind(it, "<Leave>", lambda e: c.config(cursor=""))
+
+            def p_enter(e):
+                pv["hover"] = True
+                c.config(cursor="hand2")
+                if not pv["flip"]:
+                    card_big(True)
+
+            def p_leave(e):
+                pv["hover"] = False
+                c.config(cursor="")
+                if not pv["flip"]:
+                    card_big(False)
+            c.tag_bind(po, "<Enter>", p_enter)
+            c.tag_bind(po, "<Leave>", p_leave)
+            c.tag_bind(po, "<Button-1>", lambda e: open_mod(poster_key()))
+            poster_timer()
         if not music.path.exists():
             return
         muted = bool(J.load_json(J.STATE, {}).get("_muted"))
         btn("b_small", W - 208, H - 46, "UNMUTE AUDIO" if muted else "MUTE AUDIO", toggle_mute, size=12)
-        if len(music.tracks) > 1 and not muted:  # several tracks: NEXT TRACK under the poster, track name beside it
+        if len(music.tracks) > 1 and not muted:  # several tracks: NEXT TRACK beside MUTE AUDIO
             btn("b_small", W - 418, H - 46, "NEXT TRACK", lambda: (music.next(), show(view["tab"])), size=12)
 
-    pv = {"item": None, "after": None, "flip": False, "hover": False, "frames": {}}
+    pv = {"item": None, "after": None, "flip": False, "hover": False, "frames": {}, "gen": 0}
+    CARD = (W - 108, H - 58)
 
     def poster_key():
-        return POSTERS[view.get("poster_i", 0) % len(POSTERS)][0]
+        return MOD_CARDS[view.get("poster_i", 0) % len(MOD_CARDS)]
+
+    def card_big(on):
+        """the mod card at 1.6x under the mouse, growing up and left from its bottom-right corner"""
+        po, (cx, by) = pv["item"], CARD
+        if po is None:
+            return
+        if on:
+            c.itemconfig(po, image=imgs[f"poster_{poster_key()}_big"], anchor="se")
+            c.coords(po, cx + 80, by)
+            c.tag_raise(po)
+        else:
+            c.itemconfig(po, image=imgs[f"poster_{poster_key()}"], anchor="s")
+            c.coords(po, cx, by)
+            c.tag_raise("ui_pmin")
+
+    def open_mod(key):
+        if key == "impactfx":                    # on this launcher's own Install page
+            show("install")
+            return
+        show("install")                          # the rest install from the Jungle Hawks launcher
+        if J.other_launcher_found()[0]:
+            start_other()
+        else:
+            get_other()
+
+    def arrows(cx, by):
+        """< and > beside the card: flip to the previous / next mod"""
+        y = by - 110
+        for x, d, ch in ((cx - 94, -1, "◀"), (cx + 94, 1, "▶")):
+            o = add(c.create_oval(x - 11, y - 11, x + 11, y + 11, fill="#1a120a", outline=CHALK, tags=("ui_arrow",)))
+            t = add(c.create_text(x + (1 if d > 0 else -1), y, text=ch, font=("Segoe UI", 10, "bold"), fill=CHALK,
+                                  tags=("ui_arrow",)))
+            for it in (o, t):
+                c.tag_bind(it, "<Button-1>", lambda e, d=d: poster_flip(d, by_hand=True))
+                c.tag_bind(it, "<Enter>", lambda e: c.config(cursor="hand2"))
+                c.tag_bind(it, "<Leave>", lambda e: c.config(cursor=""))
 
     def squash(key, n):
-        """the poster squeezed sideways to 1/n of its width (a flip frame); cached"""
+        """the card squeezed sideways to 1/n of its width (a flip frame); cached"""
         k = (key, n)
         if k not in pv["frames"]:
             pv["frames"][k] = imgs[f"poster_{key}"].subsample(n, 1)
         return pv["frames"][k]
 
-    def poster_timer(cx, by):
-        """every 5 s the poster turns over to the next one, with a page sound (Pingu 15 Dec 2026)"""
+    def poster_timer():
+        """every 5 s the card turns over to the next mod, with a page sound (Pingu 15 Dec 2026)"""
         if pv["after"]:
             try:
                 root.after_cancel(pv["after"])
             except tk.TclError:
                 pass
-        pv["flip"] = False
-        pv["after"] = root.after(5000, lambda: poster_flip(cx, by))
+        pv["after"] = root.after(5000, poster_flip)
 
-    def poster_flip(cx, by):
-        po = pv["item"]
+    def poster_flip(d=1, by_hand=False):
+        po, (cx, by) = pv["item"], CARD
         pv["after"] = None
-        if po is None or not c.find_withtag("ui_poster") or view.get("poster_small"):
+        if po is None or pv["flip"] or not c.find_withtag("ui_poster") or view.get("poster_small"):
             return
-        if pv["hover"]:                          # don't turn the page under the mouse; try again later
-            pv["after"] = root.after(5000, lambda: poster_flip(cx, by))
+        if pv["hover"] and not by_hand:          # don't turn the card under the mouse; try again later
+            poster_timer()
             return
         old = poster_key()
-        view["poster_i"] = (view.get("poster_i", 0) + 1) % len(POSTERS)
+        view["poster_i"] = (view.get("poster_i", 0) + d) % len(MOD_CARDS)
         new = poster_key()
         page_sound()
         pv["flip"] = True
+        c.itemconfig(po, anchor="s")
         steps = [(old, 2), (old, 4), (old, 10), (new, 10), (new, 4), (new, 2)]
+
         def frame(i):
             if pv["item"] is not po or not c.find_withtag("ui_poster"):
                 pv["flip"] = False
@@ -509,10 +557,48 @@ def run():
                 c.coords(po, cx, by)
                 root.after(45, lambda: frame(i + 1))
             else:
-                c.itemconfig(po, image=imgs[f"poster_{new}_hover" if pv["hover"] else f"poster_{new}"])
-                c.coords(po, cx, by + 6 if pv["hover"] else by)
-                poster_timer(cx, by)
+                pv["flip"] = False
+                card_big(pv["hover"] and not by_hand)
+                poster_timer()
         frame(0)
+
+    def donate_card(gen):
+        """the support card, half the size of the mod cards, lying left of them; the first time it falls out from
+        the top of the mod card, bounces, rattles and then lies still (Pingu 15 Dec 2026)"""
+        rx, ry = W - 108 - 80 - 62, H - 58 - 55          # rest centre: card x 710-790, clear of the < arrow
+        it = add(c.create_image(rx, ry, image=imgs["donate"], anchor="center", tags=("ui_donate",)))
+        c.tag_bind(it, "<Button-1>", lambda e: open_support())
+        c.tag_bind(it, "<Enter>", lambda e: (c.config(cursor="hand2"), not pv.get("drop") and
+                                             (c.itemconfig(it, image=imgs["donate_hover"]), c.tag_raise(it))))
+        c.tag_bind(it, "<Leave>", lambda e: (c.config(cursor=""), not pv.get("drop") and
+                                             c.itemconfig(it, image=imgs["donate"])))
+        if view.get("donate_done") or "--shot" in sys.argv:
+            return
+        pv["drop"] = True
+        y0 = H - 58 - 220 + 30                             # out of the top of the mod card
+        n = 12
+        path = [(W - 108 - (W - 108 - rx) * (i / n), y0 + (ry - y0) * (i / n) ** 2) for i in range(1, n + 1)]
+        path += [(rx, ry - 10), (rx, ry - 4), (rx, ry)]   # small bounce
+        shake = [f"donate_r{a:+d}" for a in DONATE_ANGLES] + ["donate"]
+
+        def step(i):
+            if pv["gen"] != gen or not c.find_withtag("ui_donate"):
+                pv["drop"] = False                  # redrawn mid-fall: the next draw starts it again
+                return
+            if i < len(path):
+                c.coords(it, *path[i])
+                c.itemconfig(it, image=imgs["donate_r-6" if i % 2 else "donate_r+3"] if i < n else imgs["donate"])
+                root.after(30, lambda: step(i + 1))
+            elif i < len(path) + len(shake):
+                c.itemconfig(it, image=imgs[shake[i - len(path)]])
+                root.after(55, lambda: step(i + 1))
+            else:
+                pv["drop"] = False
+                view["donate_done"] = True
+        c.coords(it, W - 108, y0)
+        c.tag_raise(it)
+        page_sound()
+        step(0)
 
     def page_sound():
         """art\\page_flip.wav, asynchronously, not when the launcher audio is muted"""
@@ -1771,6 +1857,7 @@ def run():
     root._jh_view = view
     root._jh_choose, root._jh_launch = choose_mods, launch_window
     root._jh_show, root._jh_server_report = show, server_report
+    root._jh_cards = (card_big, poster_flip, open_mod)          # for the screenshot harness
     show("play")
     threading.Thread(target=startup_recover, daemon=True).start()
     threading.Thread(target=J.ensure_shortcut, daemon=True).start()

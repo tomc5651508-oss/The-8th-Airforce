@@ -188,23 +188,48 @@ MORE = (  # "More from Pingu" posters (Pingu 15 Dec 2026): key, JH README pictur
 )
 
 
-def more_poster(pic_path, title, l1, l2):
-    """a "More from Pingu" poster, same size and paper as the support poster"""
-    pw, ph = 160, 220
+def more_poster(pic_path, title, l1, l2, s=1.0, action="CLICK TO INSTALL"):
+    """a "More from Pingu" mod card, 160x220 (s=1) or drawn again at scale s (the mouse-over size)"""
+    def k(v):
+        return int(round(v * s))
+    pw, ph = k(160), k(220)
     p = Image.new("RGB", (pw, ph), (236, 226, 200))
     d = ImageDraw.Draw(p)
-    d.rectangle((0, 0, pw, 22), fill=(30, 50, 110))
-    d.text((pw // 2 - 12, 11), "MORE FROM PINGU", font=ImageFont.truetype(FONT_B, 12), fill=(245, 238, 220), anchor="mm")
-    pic = ImageOps.fit(Image.open(pic_path).convert("RGB"), (pw, 112), Image.LANCZOS)
-    p.paste(ImageEnhance.Color(pic).enhance(0.8), (0, 22))
-    d.rectangle((0, 134, pw, 138), fill=(178, 34, 34))
-    d.text((pw // 2, 156), title, font=ImageFont.truetype(FONT_B, 16), fill=(30, 30, 30), anchor="mm")
-    f = ImageFont.truetype(FONT_BI, 12)
-    d.text((pw // 2, 178), l1, font=f, fill=(60, 45, 30), anchor="mm")
-    d.text((pw // 2, 193), l2, font=f, fill=(60, 45, 30), anchor="mm")
-    d.text((pw // 2, 210), "CLICK TO SEE IT", font=ImageFont.truetype(FONT_B, 9), fill=(170, 28, 20), anchor="mm")
+    d.rectangle((0, 0, pw, k(22)), fill=(30, 50, 110))
+    d.text((pw // 2 - k(12), k(11)), "MORE FROM PINGU", font=ImageFont.truetype(FONT_B, k(12)), fill=(245, 238, 220),
+           anchor="mm")
+    pic = ImageOps.fit(Image.open(pic_path).convert("RGB"), (pw, k(112)), Image.LANCZOS)
+    p.paste(ImageEnhance.Color(pic).enhance(0.8), (0, k(22)))
+    d.rectangle((0, k(134), pw, k(138)), fill=(178, 34, 34))
+    d.text((pw // 2, k(156)), title, font=ImageFont.truetype(FONT_B, k(16)), fill=(30, 30, 30), anchor="mm")
+    f = ImageFont.truetype(FONT_BI, k(12))
+    d.text((pw // 2, k(178)), l1, font=f, fill=(60, 45, 30), anchor="mm")
+    d.text((pw // 2, k(193)), l2, font=f, fill=(60, 45, 30), anchor="mm")
+    d.text((pw // 2, k(210)), action, font=ImageFont.truetype(FONT_B, k(9)), fill=(170, 28, 20), anchor="mm")
+    d.rectangle((0, 0, pw - 1, ph - 1), outline=(120, 100, 70), width=max(1, k(1)))
+    return p
+
+
+DONATE_ANGLES = (-9, -6, -3, 3, 6, 9)
+
+
+def donate_card(eighth, s=1.0):
+    """the small support card (half the mod cards: 80x110), its own layout so the words stay readable"""
+    def k(v):
+        return int(round(v * s))
+    pw, ph = k(80), k(110)
+    src = Image.open(eighth / "loading" / "07.png").convert("RGB")
+    pic = ImageOps.fit(src.crop((700, 240, 1920, 1000)), (pw, k(58)), Image.LANCZOS, centering=(0.45, 0.5))
+    p = Image.new("RGBA", (pw, ph), (236, 226, 200, 255))
+    p.paste(ImageEnhance.Color(pic).enhance(0.75), (0, 0))
+    d = ImageDraw.Draw(p)
+    d.rectangle((0, k(58), pw, k(60)), fill=(178, 34, 34))
+    d.rectangle((0, k(61), pw, k(62)), fill=(30, 50, 110))
+    d.text((pw // 2, k(74)), "SUPPORT", font=ImageFont.truetype(FONT_B, k(12)), fill=(30, 30, 30), anchor="mm")
+    d.text((pw // 2, k(88)), "PINGU!", font=ImageFont.truetype(FONT_B, k(12)), fill=(30, 30, 30), anchor="mm")
+    d.text((pw // 2, k(102)), "BUY A COFFEE", font=ImageFont.truetype(FONT_B, k(8)), fill=(170, 28, 20), anchor="mm")
     d.rectangle((0, 0, pw - 1, ph - 1), outline=(120, 100, 70))
-    return p, p.resize((172, 236), Image.LANCZOS)
+    return p
 
 
 def page_sound(path, rate=22050):
@@ -261,9 +286,17 @@ def main():
     p.save(out / "poster_support.png", optimize=True)
     hov.save(out / "poster_support_hover.png", optimize=True)
     for key, pic, title, l1, l2 in MORE:
-        p, hov = more_poster(jh.parent / "docs" / "images" / pic, title, l1, l2)
-        p.save(out / f"poster_{key}.png", optimize=True)
-        hov.save(out / f"poster_{key}_hover.png", optimize=True)
+        act = "CLICK TO GET IT" if key == "jh" else "CLICK TO INSTALL"
+        more_poster(jh.parent / "docs" / "images" / pic, title, l1, l2, 1.0, act).save(out / f"poster_{key}.png",
+                                                                                      optimize=True)
+        more_poster(jh.parent / "docs" / "images" / pic, title, l1, l2, 1.6, act).save(out / f"poster_{key}_big.png",
+                                                                                      optimize=True)
+        (out / f"poster_{key}_hover.png").unlink(missing_ok=True)   # old 172x236 hover, replaced by _big
+    dc = donate_card(eighth, 2.0).resize((80, 110), Image.LANCZOS)
+    dc.save(out / "donate.png", optimize=True)
+    donate_card(eighth, 1.25).save(out / "donate_hover.png", optimize=True)
+    for a in DONATE_ANGLES:                         # rattle frames (transparent corners)
+        dc.rotate(a, resample=Image.BICUBIC, expand=True).save(out / f"donate_r{a:+d}.png", optimize=True)
     page_sound(out / "page_flip.wav")
     # art\m8_launch.ico is not made here any more: Pingu's own cap picture + the red 8th (tools\mkicon.py)
     cap(cap_png, 160).save(out / "cap_logo.png", optimize=True)
