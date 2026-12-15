@@ -273,7 +273,7 @@ def main():
     for f in out.glob("donate*.png"):                 # the separate support card is gone (Pingu 15 Dec 2026)
         f.unlink()
     page_sound(out / "page_flip.wav")
-    # art\m8_launch.ico is not made here any more: Pingu's own cap picture + the red 8th (tools\mkicon.py)
+    # art\m8_launch.ico is not made here: the whole USAAF cap from Pingu's Campaign Manager (us-officer-cap.png), no text (Pingu 15 Dec 2026)
     cap(cap_png, 160).save(out / "cap_logo.png", optimize=True)
     print("art written to", out)
 
