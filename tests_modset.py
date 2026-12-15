@@ -1,3 +1,4 @@
+import re
 r"""offline tests for the Mighty 8th launcher's mod selector and Play Multiplayer (jh_installer.pyw: mod_set,
 mod_set_problems, launch_plan, play(mods=...), mp_prepare, log_checks, server_check, recover) on a temp game folder.
 IL-2 and Steam are not started: il2_running / start_il2 / prepare_vr are stubbed. The log lines are copied from a
@@ -51,7 +52,7 @@ def make_game():
     game = tmp / f"game{checks}"
     (game / "bin" / "game").mkdir(parents=True)
     (game / "data").mkdir()
-    (game / "data" / "startup.cfg").write_text("[KEY = system]\n\tmodes = 0\n[END]\n")
+    (game / "data" / "startup.cfg").write_text("[KEY = sound]\n\tinterface_music = 0\n[END]\n[KEY = system]\n\tmodes = 0\n[END]\n")
     m = game / "MODS"
     m.mkdir()
     e = m / EAF
@@ -176,6 +177,8 @@ def main():
     J.prepare_vr = lambda game, vr, progress=None: seen.setdefault("ini", (g / "bin" / "game" / "gbml.ini").read_text())
     J.play(g, mods=[EAF], multiplayer=True, progress=lambda m, p=None: lines.append(m))
     J.prepare_vr = lambda game, vr, progress=None: None
+    check(re.search(r"interface_music = 1", (g / "data" / "startup.cfg").read_text()) is not None,
+          "play: menu music switched on (interface_music = 1)")
     check("planeint=1" in seen["ini"] and "planeint=0" in ini.read_text(),
           "MP: mounted gbml.ini gets the shipped planeint=1; the MODS copy is not changed")
     chk = [m for m in lines if m.startswith("Check: ")]

@@ -1473,6 +1473,11 @@ def play(game, unload_after=True, progress=lambda m, p=None: None, wait=True, mu
     want_modes = 1 if mods else 0                    # mods need modes = 1; no mods chosen = stock game, Mods OFF
     if modes_state(game) != want_modes:
         set_modes(game, want_modes)
+    if mod:                                          # the mod's menu music on for everyone (Pingu 15 Dec 2026):
+        try:                                         # [KEY = sound] interface_music = 1 in data\startup.cfg
+            set_startup_key(game, "sound", "interface_music", 1)
+        except Exception as e:  # noqa: BLE001 - never stop a launch over the music switch
+            log(f"menu music not switched on: {e}")
     rec = {"game": str(game)}               # this run's own record (a stale one from a crash is not merged in)
 
     def remember(**kw):
