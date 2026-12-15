@@ -143,14 +143,17 @@ def download_bg(eighth):
     return im, old
 
 
-def poster(eighth, s=1.0):
+def poster(eighth, s=1.0, pic_path=None):
     """support card in the wartime 'Keep 'em flying' style: a B-17 photo, red headline, the coffee line; 160x220 at
     s=1, drawn again at scale s for the mouse-over size"""
     def k(v):
         return int(round(v * s))
     pw, ph = k(160), k(220)
-    src = Image.open(eighth / "loading" / "07.png").convert("RGB")
-    pic = ImageOps.fit(src.crop((700, 240, 1920, 1000)), (pw, k(150)), Image.LANCZOS, centering=(0.45, 0.5))
+    if pic_path:                                  # a picture Pingu picked (tools\\make_cards.py)
+        pic = ImageOps.fit(Image.open(pic_path).convert("RGB"), (pw, k(150)), Image.LANCZOS)
+    else:
+        src = Image.open(eighth / "loading" / "07.png").convert("RGB")
+        pic = ImageOps.fit(src.crop((700, 240, 1920, 1000)), (pw, k(150)), Image.LANCZOS, centering=(0.45, 0.5))
     pic = ImageEnhance.Color(pic).enhance(0.75)
     p = Image.new("RGB", (pw, ph), (236, 226, 200))
     p.paste(pic, (0, 0))

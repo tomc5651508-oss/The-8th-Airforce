@@ -230,9 +230,11 @@ class Music:
         self.open = self.playing = False
 
 
-MOD_CARDS = ("support", "jh", "impactfx", "bbai", "sound")   # rotating cards bottom right (art\\poster_<key>.png +
-# _big.png): Support Pingu opens buymeacoffee; a mod card opens its installer: Impact FX is on this launcher's Install
-# page, the others install from the Jungle Hawks launcher (Pingu 15 Dec 2026)
+CARD_ORDER = ("support", "jh", "jh2", "impactfx", "impactfx2", "bbai", "bbai2", "sound", "sound2")   # rotating
+# cards bottom right, shown when art\\poster_<key>.png is there (a digit = a second picture of the same mod). Support
+# Pingu opens buymeacoffee; a mod card opens its installer: Impact FX is on this launcher's Install page, the others
+# install from the Jungle Hawks launcher (Pingu 15 Dec 2026). tools\\make_cards.py makes them from picked pictures.
+MOD_CARDS = CARD_ORDER
 
 
 def short(p, n=44):
@@ -270,7 +272,10 @@ def run():
     imgs["gamesettings"] = imgs["settings"]     # Game Settings is written on the plain settings sheet
     imgs["plugins"] = art("desk_plugins.png") or imgs["settings"]
     imgs.update({k: art(f"{k}.png") for k in ("b_big", "b_mid", "b_small", "b_tiny", "b_foot", "plate_big", "plate_big_hover")})
-    for k in MOD_CARDS:                          # mod cards, normal + mouse-over size
+    global MOD_CARDS
+    MOD_CARDS = tuple(k for k in CARD_ORDER if (J.HERE / "art" / f"poster_{k}.png").exists()
+                      and (J.HERE / "art" / f"poster_{k}_big.png").exists())
+    for k in MOD_CARDS:                          # cards, normal + mouse-over size
         imgs.update({f"poster_{k}": art(f"poster_{k}.png"), f"poster_{k}_big": art(f"poster_{k}_big.png")})
     music = Music(J.HERE / "art", schedule=lambda ms, f: root.after(ms, f))
     if not saved.get("_muted") and "--shot" not in sys.argv:
@@ -507,6 +512,7 @@ def run():
             c.tag_raise("ui_pmin")
 
     def open_mod(key):
+        key = key.rstrip("0123456789")
         if key == "support":
             open_support()
             return
