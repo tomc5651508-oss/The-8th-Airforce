@@ -11,6 +11,7 @@ from pathlib import Path
 from tkinter import filedialog
 from tkinter import messagebox
 
+import gamesettings as GS
 import jh_installer as J
 
 GREEN, GREEN_HI, INK, DIM, FAINT = "#3fae5a", "#55c871", "#f2f5ef", "#b9c6bc", "#7e8f83"
@@ -267,6 +268,7 @@ def run():
     c = tk.Canvas(root, width=W, height=H, highlightthickness=0, bg="#2a1a10")
     c.pack()
     imgs = {k: art(f"desk_{k}.png") for k in ("play", "install", "settings")}
+    imgs["gamesettings"] = imgs["settings"]     # Game Settings is written on the plain settings sheet
     imgs["plugins"] = art("desk_plugins.png") or imgs["settings"]
     imgs.update({k: art(f"{k}.png") for k in ("b_big", "b_mid", "b_small", "b_tiny", "b_foot", "plate_big", "plate_big_hover", "poster_support",
                                                 "poster_support_hover")})
@@ -341,6 +343,17 @@ def run():
         c.tag_bind(f"tab_{key}", "<Leave>", lambda e: c.config(cursor=""))
         tabx[key] = x_
         x_ += w_ + 4
+    # Game Settings: the leather binder's tab hanging from the bottom edge, centred (Pingu 15 Dec 2026: where the
+    # Jungle Hawks launcher has Aircraft Info)
+    imgs["bt_on"], imgs["bt_off"] = art("btab_on_bottom.png"), art("btab_off_bottom.png")
+    BTW, BTH = imgs["bt_off"].width(), imgs["bt_off"].height()
+    BTX, BTY = (W - BTW) // 2, H - BTH
+    c.create_image(BTX, BTY + 4, image=imgs["bt_off"], anchor="nw", tags=("tab_gs", "tabimg_gs"))
+    c.create_text(BTX + BTW / 2, BTY + BTH / 2 + 2, text="Game Settings", font=(SERIF, 13, "bold"), fill=CHALK,
+                  tags=("tab_gs", "tablab_gs"))
+    c.tag_bind("tab_gs", "<Button-1>", lambda e: show("gamesettings"))
+    c.tag_bind("tab_gs", "<Enter>", lambda e: c.config(cursor="hand2"))
+    c.tag_bind("tab_gs", "<Leave>", lambda e: c.config(cursor=""))
     # window buttons (no Windows title bar): minimise, close
     for k, (gx, glyph, fn) in enumerate(((W - 58, "\u2013", lambda: minimise(root)), (W - 22, "\u2715", lambda: close()))):
         c.create_rectangle(gx - 16, 0, gx + 16, 28, fill="", outline="", tags=(f"wb{k}",))
@@ -416,7 +429,12 @@ def run():
             c.itemconfig(f"tabimg_{key}", image=imgs[f"t_{key}_{'on' if on else 'off'}"])
             c.itemconfig(f"tablab_{key}", fill=PEN if on else "#3a2a18")
             c.coords(f"tabimg_{key}", tabx[key], 22 if on else 26)
-        {"play": draw_play, "install": draw_install, "settings": draw_settings, "plugins": draw_plugins}[v]()
+        onb = v == "gamesettings"
+        c.itemconfig("tabimg_gs", image=imgs["bt_on" if onb else "bt_off"])
+        c.coords("tabimg_gs", BTX, BTY if onb else BTY + 4)
+        c.tag_raise("tab_gs")
+        {"play": draw_play, "install": draw_install, "settings": draw_settings, "plugins": draw_plugins,
+         "gamesettings": draw_gamesettings}[v]()
         warbonds()
 
     def warbonds():
@@ -1560,6 +1578,158 @@ def run():
             J.log(f"plugins: {e}")
         show("plugins")
 
+    # ---------------- Game Settings: IL-2's graphics settings in data\\startup.cfg (gamesettings.py)
+    gs = {"vars": {}, "stamp": None, "msg": "", "bad": False, "vr": 0, "q": 1, "gpu": None, "for": None}
+
+    def gs_say(m, bad=False):
+        gs["msg"], gs["bad"] = m, bad
+        if view["tab"] == "gamesettings":
+            c.itemconfig("gsmsg", text=m, fill=PEN_RED if bad else PEN_GREEN)
+
+    def gs_read():
+        """(re)read the file into the page's fields"""
+        g = gval()
+        gs["vars"], gs["stamp"], gs["for"] = {}, None, g
+        if not (g and (Path(g) / "bin" / "game").exists()):
+            gs_say("Pick the IL-2 folder on the Settings page first.", True)
+            return
+        try:
+            vals, gs["stamp"] = GS.read(g)
+        except Exception as e:  # noqa: BLE001
+            gs_say(str(e), True)
+            return
+        for k, v in vals.items():
+            kind = GS.BY_KEY[k][2]
+            gs["vars"][k] = tk.StringVar(value=f"{v:g}" if kind != "tick" else str(int(v)))
+        gs_say(f"Read {len(vals)} settings from data\\startup.cfg.")
+
+    def gs_values():
+        out = {}
+        for k, var in gs["vars"].items():
+            t = var.get().strip().replace(",", ".")
+            try:
+                out[k] = GS.check(k, float(t))
+            except ValueError as e:
+                raise ValueError(str(e) if "could not convert" not in str(e) else
+                                 f"{GS.BY_KEY[k][1]}: '{t}' is not a number")
+        return out
+
+    def gs_apply():
+        try:
+            vals = gs_values()
+            ch = GS.apply(gval(), vals, J.HOME, gs["stamp"], J.il2_running, J.log)
+        except Exception as e:  # noqa: BLE001
+            gs_say(str(e), True)
+            return
+        gs_read()
+        names = [GS.BY_KEY[k][1] for k in ch]
+        what = ", ".join(names[:4]) + (f" and {len(names) - 4} more" if len(names) > 4 else "")
+        gs_say(f"Saved {what}. Undo last save puts the old values back." if ch
+               else "Nothing changed: the file already has these values.")
+        show("gamesettings")
+
+    def gs_undo():
+        b = GS.backups(J.HOME)
+        if not b:
+            gs_say("No saved settings yet: the launcher saves them before every change.", True)
+            return
+        when = time.strftime("%d %b %H:%M", time.localtime(b[0].stat().st_mtime))
+        try:
+            GS.restore(gval(), b[0], J.HOME, J.il2_running, J.log)
+        except Exception as e:  # noqa: BLE001
+            gs_say(str(e), True)
+            return
+        b[0].unlink(missing_ok=True)             # used up; the restore saved the replaced values as a new one
+        gs_read()
+        gs_say(f"Put back the settings saved {when}.")
+        show("gamesettings")
+
+    def gs_auto():
+        """fill the fields with the Auto optimise values (nothing is saved until Save)"""
+        if gs["gpu"] is None:
+            gs["gpu"] = GS.gpu_info()
+        name, vram = gs["gpu"]
+        vals = GS.auto(name, vram, gs["vr"], gs["q"], GS.screen_size((root.winfo_screenwidth(), root.winfo_screenheight())))
+        n = 0
+        for k, v in vals.items():
+            if k in gs["vars"]:
+                gs["vars"][k].set(f"{v:g}")
+                n += 1
+        gs_say(f"Auto optimise filled in {n} settings for {'VR' if gs['vr'] else 'flatscreen'}, "
+               f"{GS.QUALITY[gs['q']]}. Check them, then press Save.")
+        show("gamesettings")
+
+    def draw_gamesettings():
+        if gs["for"] != gval():
+            gs_read()
+        L, R = 52, 372
+        add(c.create_text(L, 100, text="Game Settings", anchor="w", font=(SERIF, 17, "bold"), fill=PEN))
+        add(c.create_text(L, 124, anchor="w", font=(SERIF, 9), fill="#4a3a26",
+                          text="IL-2's own graphics settings (data\\startup.cfg). Close the game before you save."))
+        vars_ = gs["vars"]
+
+        def field(x, y, k, w=8):
+            _, label, kind, rng = GS.BY_KEY[k]
+            add(c.create_text(x, y, text=label, anchor="w", font=(SERIF, 11, "bold"), fill=PEN))
+            if kind == "choice":
+                om = tk.OptionMenu(root, vars_[k], *[str(v) for v in rng])
+                om.config(bg=PAPER, fg=PEN, activebackground="#f8efd8", relief="flat", highlightthickness=1,
+                          highlightbackground="#a89670", font=("Courier New", 10, "bold"), width=4, bd=0)
+                om["menu"].config(bg=PAPER, fg=PEN, font=("Courier New", 10, "bold"))
+                layer["widgets"].append(om)
+                add(c.create_window(x + 200, y, window=om, anchor="w", width=78, height=24))
+            else:
+                e = tk.Entry(root, textvariable=vars_[k], bg=PAPER, fg=PEN, insertbackground=PEN, relief="flat",
+                             font=("Courier New", 10, "bold"), highlightthickness=1, highlightbackground="#a89670",
+                             highlightcolor=PEN, justify="right")
+                layer["widgets"].append(e)
+                add(c.create_window(x + 200, y, window=e, anchor="w", width=78, height=22))
+
+        left = [k for k in ("preset", "shadows_quality", "max_clouds_quality", "mirrors", "land_anisotropy",
+                            "grass_distance", "fps_limit", "rescale_target") if k in vars_]
+        right = [k for k in ("full_width", "full_height", "or_width", "or_height") if k in vars_]
+        for i, k in enumerate(left):
+            field(L, 152 + i * 28, k)
+        for i, k in enumerate(right):
+            field(R, 152 + i * 28, k)
+        ticks = [k for k in ("ssao_enable", "bloom_enable", "hdr_enable", "post_sharpen", "vsync", "fullscreen")
+                 if k in vars_]
+        for i, k in enumerate(ticks):
+            on = vars_[k].get() == "1"
+            tick(R + (i % 2) * 150, 278 + (i // 2) * 26, on, GS.BY_KEY[k][1],
+                 lambda k=k: (vars_[k].set("0" if vars_[k].get() == "1" else "1"), show("gamesettings")))
+        if not vars_:
+            add(c.create_text(L, 150, anchor="nw", font=(SERIF, 11), fill=PEN_RED, width=600,
+                              text="No settings to show. Start the game once (it makes data\\startup.cfg), then "
+                                   "press Read again."))
+        # Auto optimise (Pingu's 332nd launcher)
+        y = 384
+        add(c.create_line(L, y - 14, 690, y - 14, fill="#a89670"))
+        add(c.create_text(L, y + 4, text="Auto optimise", anchor="w", font=(SERIF, 14, "bold"), fill=PEN))
+        gpu = gs["gpu"]
+        add(c.create_text(L + 175, y + 5, anchor="w", font=("Courier New", 9, "bold"), fill="#4a3a26",
+                          text=(f"{gpu[0] or 'graphics card not found'}  {gpu[1]} GB" if gpu else
+                                "reads your graphics card when you press Fill in")))
+        for i, (vr, lab) in enumerate(((0, "Flatscreen"), (1, "VR"))):
+            tick(L + i * 140, y + 34, gs["vr"] == vr, lab,
+                 lambda vr=vr: (gs.__setitem__("vr", vr), show("gamesettings")), font=(SERIF, 11, "bold"))
+        for i, lab in enumerate(GS.QUALITY):
+            tick(L + 230 + i * 145, y + 34, gs["q"] == i, lab,
+                 lambda i=i: (gs.__setitem__("q", i), show("gamesettings")), font=(SERIF, 11, "bold"))
+        btn("b_small", L, y + 56, "Fill in", gs_auto, size=11)
+        add(c.create_text(L + 214, y + 74, anchor="w", font=(SERIF, 9), fill="#4a3a26", width=420,
+                          text="Fills the fields from your graphics card's memory and the choices above. Nothing is "
+                               "saved until you press Save."))
+        # save / read / undo
+        y = 502
+        add(c.create_line(L, y - 10, 690, y - 10, fill="#a89670"))
+        btn("b_small", L, y, "Save", gs_apply, size=12)
+        btn("b_small", L + 210, y, "Read again", lambda: (gs_read(), show("gamesettings")), size=11)
+        nb = len(GS.backups(J.HOME))
+        btn("b_small", L + 420, y, f"Undo last save ({nb})" if nb else "Undo last save", gs_undo, size=11)
+        add(c.create_text(L, y + 62, text=gs["msg"], anchor="w", font=(SERIF, 10, "bold"), width=640,
+                          fill=PEN_RED if gs["bad"] else PEN_GREEN, tags=("gsmsg",)))
+
     def act(fn, *a):
         if not game_ok():
             return
@@ -1858,6 +2028,7 @@ def run():
     root._jh_choose, root._jh_launch = choose_mods, launch_window
     root._jh_show, root._jh_server_report = show, server_report
     root._jh_cards = (card_big, poster_flip, open_mod)          # for the screenshot harness
+    root._jh_gs = (gs_auto, gs_apply, gs_undo)
     show("play")
     threading.Thread(target=startup_recover, daemon=True).start()
     threading.Thread(target=J.ensure_shortcut, daemon=True).start()
