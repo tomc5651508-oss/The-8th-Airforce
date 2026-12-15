@@ -34,6 +34,7 @@ INSTALLER / LAUNCHER
   version, plugins loaded, fingerprint, join).
 - Makes its desktop shortcut "Pingus 8th AF - Launcher" by itself on the first start (icon: the USAAF officer's cap
   with a red 8th).
+- The Plugins tab is called Game Modifiers; its page lists the GB Mod Loader plugins by name.
 - Settings, Check server: a read-only check of a dedicated server folder against your installed The 8th Airforce.
 - Install page: a row for Pingu's Jungle Hawks launcher (Get / Start), the way SRS is handled.
 - Add-ons: Impact FX (single player only) and the optional HSD squadron skins with their credits.

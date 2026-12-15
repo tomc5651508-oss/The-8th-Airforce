@@ -271,14 +271,14 @@ def run():
     threading.Thread(target=srs_watch, daemon=True).start()
 
     # folder tabs on the top edge of the paper sheet
-    TABS = (("play", "Play"), ("install", "Install"), ("settings", "Settings"), ("plugins", "Plugins"))
+    TABS = (("play", "Play"), ("install", "Install"), ("settings", "Settings"), ("plugins", "Game Modifiers"))   # Pingu 15 Dec 2026: tab = Game Modifiers, page header = Plugins
     tabx, x_ = {}, 34
     for key, label in TABS:
         imgs[f"t_{key}_on"] = art(f"ftab_{key}_on.png") or art("ftab_settings_on.png")      # Plugins borrows the
         imgs[f"t_{key}_off"] = art(f"ftab_{key}_off.png") or art("ftab_settings_off.png")   # blank Settings tab
         w_ = imgs[f"t_{key}_on"].width()
         c.create_image(x_, 24, image=imgs[f"t_{key}_off"], anchor="nw", tags=(f"tab_{key}", f"tabimg_{key}"))
-        c.create_text(x_ + w_ / 2, 44, text=label, font=(SERIF, 14, "bold"), fill=PEN,
+        c.create_text(x_ + w_ / 2, 44, text=label, font=(SERIF, 14 if len(label) < 10 else 12, "bold"), fill=PEN,
                       tags=(f"tab_{key}", f"tablab_{key}"))
         c.tag_bind(f"tab_{key}", "<Button-1>", lambda e, v=key: show(v))
         c.tag_bind(f"tab_{key}", "<Enter>", lambda e: c.config(cursor="hand2"))
