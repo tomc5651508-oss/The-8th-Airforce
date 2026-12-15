@@ -156,28 +156,28 @@ def download_bg(eighth):
     return im, old
 
 
-def poster(eighth):
-    """support poster in the wartime 'Keep 'em flying' style: a B-17 photo, red headline, the coffee line"""
-    pw, ph = 160, 220
+def poster(eighth, s=1.0):
+    """support card in the wartime 'Keep 'em flying' style: a B-17 photo, red headline, the coffee line; 160x220 at
+    s=1, drawn again at scale s for the mouse-over size"""
+    def k(v):
+        return int(round(v * s))
+    pw, ph = k(160), k(220)
     src = Image.open(eighth / "loading" / "07.png").convert("RGB")
-    pic = ImageOps.fit(src.crop((700, 240, 1920, 1000)), (pw, 150), Image.LANCZOS, centering=(0.45, 0.5))
+    pic = ImageOps.fit(src.crop((700, 240, 1920, 1000)), (pw, k(150)), Image.LANCZOS, centering=(0.45, 0.5))
     pic = ImageEnhance.Color(pic).enhance(0.75)
     p = Image.new("RGB", (pw, ph), (236, 226, 200))
     p.paste(pic, (0, 0))
     d = ImageDraw.Draw(p)
-    d.rectangle((0, 150, pw, ph), fill=(236, 226, 200))
-    f1 = ImageFont.truetype(FONT_BI, 17)
-    f2 = ImageFont.truetype(FONT_B, 15)
-    f3 = ImageFont.truetype(FONT_B, 10)
-    d.text((pw // 2, 132), "Keep 'em flying!", font=f1, fill=(255, 250, 235), anchor="mm", stroke_width=2,
-           stroke_fill=(120, 20, 16))
-    d.rectangle((0, 152, pw, 156), fill=(178, 34, 34))
-    d.rectangle((0, 157, pw, 160), fill=(30, 50, 110))
-    d.text((pw // 2, 178), "SUPPORT PINGU!", font=f2, fill=(30, 30, 30), anchor="mm")
-    d.text((pw // 2, 200), "BUY HIM A COFFEE TODAY!", font=f3, fill=(170, 28, 20), anchor="mm")
-    d.rectangle((0, 0, pw - 1, ph - 1), outline=(120, 100, 70))
-    hov = p.resize((172, 236), Image.LANCZOS)
-    return p, hov
+    d.rectangle((0, k(150), pw, ph), fill=(236, 226, 200))
+    d.text((pw // 2, k(132)), "Keep 'em flying!", font=ImageFont.truetype(FONT_BI, k(17)), fill=(255, 250, 235),
+           anchor="mm", stroke_width=max(1, k(2)), stroke_fill=(120, 20, 16))
+    d.rectangle((0, k(152), pw, k(156)), fill=(178, 34, 34))
+    d.rectangle((0, k(157), pw, k(160)), fill=(30, 50, 110))
+    d.text((pw // 2, k(178)), "SUPPORT PINGU!", font=ImageFont.truetype(FONT_B, k(15)), fill=(30, 30, 30), anchor="mm")
+    d.text((pw // 2, k(200)), "BUY HIM A COFFEE TODAY!", font=ImageFont.truetype(FONT_B, k(10)), fill=(170, 28, 20),
+           anchor="mm")
+    d.rectangle((0, 0, pw - 1, ph - 1), outline=(120, 100, 70), width=max(1, k(1)))
+    return p
 
 
 MORE = (  # "More from Pingu" posters (Pingu 15 Dec 2026): key, JH README picture, title, line 1, line 2
@@ -207,28 +207,6 @@ def more_poster(pic_path, title, l1, l2, s=1.0, action="CLICK TO INSTALL"):
     d.text((pw // 2, k(193)), l2, font=f, fill=(60, 45, 30), anchor="mm")
     d.text((pw // 2, k(210)), action, font=ImageFont.truetype(FONT_B, k(9)), fill=(170, 28, 20), anchor="mm")
     d.rectangle((0, 0, pw - 1, ph - 1), outline=(120, 100, 70), width=max(1, k(1)))
-    return p
-
-
-DONATE_ANGLES = (-9, -6, -3, 3, 6, 9)
-
-
-def donate_card(eighth, s=1.0):
-    """the small support card (half the mod cards: 80x110), its own layout so the words stay readable"""
-    def k(v):
-        return int(round(v * s))
-    pw, ph = k(80), k(110)
-    src = Image.open(eighth / "loading" / "07.png").convert("RGB")
-    pic = ImageOps.fit(src.crop((700, 240, 1920, 1000)), (pw, k(58)), Image.LANCZOS, centering=(0.45, 0.5))
-    p = Image.new("RGBA", (pw, ph), (236, 226, 200, 255))
-    p.paste(ImageEnhance.Color(pic).enhance(0.75), (0, 0))
-    d = ImageDraw.Draw(p)
-    d.rectangle((0, k(58), pw, k(60)), fill=(178, 34, 34))
-    d.rectangle((0, k(61), pw, k(62)), fill=(30, 50, 110))
-    d.text((pw // 2, k(74)), "SUPPORT", font=ImageFont.truetype(FONT_B, k(12)), fill=(30, 30, 30), anchor="mm")
-    d.text((pw // 2, k(88)), "PINGU!", font=ImageFont.truetype(FONT_B, k(12)), fill=(30, 30, 30), anchor="mm")
-    d.text((pw // 2, k(102)), "BUY A COFFEE", font=ImageFont.truetype(FONT_B, k(8)), fill=(170, 28, 20), anchor="mm")
-    d.rectangle((0, 0, pw - 1, ph - 1), outline=(120, 100, 70))
     return p
 
 
@@ -282,9 +260,9 @@ def main():
     im, old = download_bg(eighth)
     im.save(out / "bg_download.png", optimize=True)
     old.save(out / "bg_download_old.png", optimize=True)
-    p, hov = poster(eighth)
-    p.save(out / "poster_support.png", optimize=True)
-    hov.save(out / "poster_support_hover.png", optimize=True)
+    poster(eighth).save(out / "poster_support.png", optimize=True)
+    poster(eighth, 1.6).save(out / "poster_support_big.png", optimize=True)
+    (out / "poster_support_hover.png").unlink(missing_ok=True)
     for key, pic, title, l1, l2 in MORE:
         act = "CLICK TO GET IT" if key == "jh" else "CLICK TO INSTALL"
         more_poster(jh.parent / "docs" / "images" / pic, title, l1, l2, 1.0, act).save(out / f"poster_{key}.png",
@@ -292,11 +270,8 @@ def main():
         more_poster(jh.parent / "docs" / "images" / pic, title, l1, l2, 1.6, act).save(out / f"poster_{key}_big.png",
                                                                                       optimize=True)
         (out / f"poster_{key}_hover.png").unlink(missing_ok=True)   # old 172x236 hover, replaced by _big
-    dc = donate_card(eighth, 2.0).resize((80, 110), Image.LANCZOS)
-    dc.save(out / "donate.png", optimize=True)
-    donate_card(eighth, 1.25).save(out / "donate_hover.png", optimize=True)
-    for a in DONATE_ANGLES:                         # rattle frames (transparent corners)
-        dc.rotate(a, resample=Image.BICUBIC, expand=True).save(out / f"donate_r{a:+d}.png", optimize=True)
+    for f in out.glob("donate*.png"):                 # the separate support card is gone (Pingu 15 Dec 2026)
+        f.unlink()
     page_sound(out / "page_flip.wav")
     # art\m8_launch.ico is not made here any more: Pingu's own cap picture + the red 8th (tools\mkicon.py)
     cap(cap_png, 160).save(out / "cap_logo.png", optimize=True)

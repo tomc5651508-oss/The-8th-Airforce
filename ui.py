@@ -230,10 +230,9 @@ class Music:
         self.open = self.playing = False
 
 
-MOD_CARDS = ("jh", "impactfx", "bbai", "sound")   # "More from Pingu" cards (art\\poster_<key>.png + _big.png);
-# a click opens the installer: Impact FX is on this launcher's Install page, the others install from the Jungle Hawks
-# launcher (Pingu 15 Dec 2026)
-DONATE_ANGLES = (-9, 9, -6, 6, -3, 3)        # rattle frames art\\donate_r<angle>.png
+MOD_CARDS = ("support", "jh", "impactfx", "bbai", "sound")   # rotating cards bottom right (art\\poster_<key>.png +
+# _big.png): Support Pingu opens buymeacoffee; a mod card opens its installer: Impact FX is on this launcher's Install
+# page, the others install from the Jungle Hawks launcher (Pingu 15 Dec 2026)
 
 
 def short(p, n=44):
@@ -270,12 +269,9 @@ def run():
     imgs = {k: art(f"desk_{k}.png") for k in ("play", "install", "settings")}
     imgs["gamesettings"] = imgs["settings"]     # Game Settings is written on the plain settings sheet
     imgs["plugins"] = art("desk_plugins.png") or imgs["settings"]
-    imgs.update({k: art(f"{k}.png") for k in ("b_big", "b_mid", "b_small", "b_tiny", "b_foot", "plate_big", "plate_big_hover", "poster_support",
-                                                "poster_support_hover")})
+    imgs.update({k: art(f"{k}.png") for k in ("b_big", "b_mid", "b_small", "b_tiny", "b_foot", "plate_big", "plate_big_hover")})
     for k in MOD_CARDS:                          # mod cards, normal + mouse-over size
         imgs.update({f"poster_{k}": art(f"poster_{k}.png"), f"poster_{k}_big": art(f"poster_{k}_big.png")})
-    imgs.update({k: art(f"{k}.png") for k in ("donate", "donate_hover")})
-    imgs.update({f"donate_r{a:+d}": art(f"donate_r{a:+d}.png") for a in DONATE_ANGLES})
     music = Music(J.HERE / "art", schedule=lambda ms, f: root.after(ms, f))
     if not saved.get("_muted") and "--shot" not in sys.argv:
         music.play()
@@ -438,11 +434,10 @@ def run():
         warbonds()
 
     def warbonds():
-        """bottom right on every tab: the "More from Pingu" mod card (turns over every 5 s, arrows flip it by hand,
-        much larger under the mouse, a click opens the installer), the small support card beside it (falls out and
-        rattles the first time, then lies still) and, under them, MUTE AUDIO when there is music"""
+        """bottom right on every tab: the rotating card (Support Pingu and the "More from Pingu" mods; turns over
+        every 5 s, the arrows flip it by hand with a page sound, much larger under the mouse, a click opens the
+        installer or the support page) and, under it, MUTE AUDIO when there is music"""
         pv["gen"] += 1
-        gen = pv["gen"]
         cx, by = W - 108, H - 58                 # mod card bottom centre (card 160x220: x 812-972, y 362-582)
         if view.get("poster_small"):             # minimised: just a SUPPORT PINGU button (+ opens the cards again)
             pv["item"] = None
@@ -455,7 +450,6 @@ def run():
                 c.tag_bind(it, "<Enter>", lambda e: c.config(cursor="hand2"))
                 c.tag_bind(it, "<Leave>", lambda e: c.config(cursor=""))
         else:
-            donate_card(gen)
             arrows(cx, by)
             po = add(c.create_image(cx, by, image=imgs[f"poster_{poster_key()}"], anchor="s", tags=("ui_poster",)))
             pv["item"], pv["hover"], pv["flip"] = po, False, False
@@ -513,6 +507,9 @@ def run():
             c.tag_raise("ui_pmin")
 
     def open_mod(key):
+        if key == "support":
+            open_support()
+            return
         if key == "impactfx":                    # on this launcher's own Install page
             show("install")
             return
@@ -561,7 +558,8 @@ def run():
         old = poster_key()
         view["poster_i"] = (view.get("poster_i", 0) + d) % len(MOD_CARDS)
         new = poster_key()
-        page_sound()
+        if by_hand:                              # page sound on the arrows only, not the 5 s turn (Pingu 15 Dec)
+            page_sound()
         pv["flip"] = True
         c.itemconfig(po, anchor="s")
         steps = [(old, 2), (old, 4), (old, 10), (new, 10), (new, 4), (new, 2)]
@@ -579,44 +577,6 @@ def run():
                 card_big(pv["hover"] and not by_hand)
                 poster_timer()
         frame(0)
-
-    def donate_card(gen):
-        """the support card, half the size of the mod cards, lying left of them; the first time it falls out from
-        the top of the mod card, bounces, rattles and then lies still (Pingu 15 Dec 2026)"""
-        rx, ry = W - 108 - 80 - 62, H - 58 - 55          # rest centre: card x 710-790, clear of the < arrow
-        it = add(c.create_image(rx, ry, image=imgs["donate"], anchor="center", tags=("ui_donate",)))
-        c.tag_bind(it, "<Button-1>", lambda e: open_support())
-        c.tag_bind(it, "<Enter>", lambda e: (c.config(cursor="hand2"), not pv.get("drop") and
-                                             (c.itemconfig(it, image=imgs["donate_hover"]), c.tag_raise(it))))
-        c.tag_bind(it, "<Leave>", lambda e: (c.config(cursor=""), not pv.get("drop") and
-                                             c.itemconfig(it, image=imgs["donate"])))
-        if view.get("donate_done") or "--shot" in sys.argv:
-            return
-        pv["drop"] = True
-        y0 = H - 58 - 220 + 30                             # out of the top of the mod card
-        n = 12
-        path = [(W - 108 - (W - 108 - rx) * (i / n), y0 + (ry - y0) * (i / n) ** 2) for i in range(1, n + 1)]
-        path += [(rx, ry - 10), (rx, ry - 4), (rx, ry)]   # small bounce
-        shake = [f"donate_r{a:+d}" for a in DONATE_ANGLES] + ["donate"]
-
-        def step(i):
-            if pv["gen"] != gen or not c.find_withtag("ui_donate"):
-                pv["drop"] = False                  # redrawn mid-fall: the next draw starts it again
-                return
-            if i < len(path):
-                c.coords(it, *path[i])
-                c.itemconfig(it, image=imgs["donate_r-6" if i % 2 else "donate_r+3"] if i < n else imgs["donate"])
-                root.after(30, lambda: step(i + 1))
-            elif i < len(path) + len(shake):
-                c.itemconfig(it, image=imgs[shake[i - len(path)]])
-                root.after(55, lambda: step(i + 1))
-            else:
-                pv["drop"] = False
-                view["donate_done"] = True
-        c.coords(it, W - 108, y0)
-        c.tag_raise(it)
-        page_sound()
-        step(0)
 
     def page_sound():
         """art\\page_flip.wav, asynchronously, not when the launcher audio is muted"""
