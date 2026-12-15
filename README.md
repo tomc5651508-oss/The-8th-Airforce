@@ -45,3 +45,5 @@ Full notes: `The 8th Airforce\README - The 8th Airforce.txt`. Credits: `NOTICE.t
 1.6.13: B-17 crew poses (nose gunner kneels inside the nose, waist and top gunners hold their arms down); nose art white by default; German fighters fire on their passes at the bombers, aim ahead of them and come back sooner; Quick Mission up to 20 aircraft per slot, 40 per side, and the 4-aircraft limit on Normandy and three more maps fixed; darker marker labels; 12 new loading screens with the 8th Airforce logo.
 
 1.6.14: 9 new B-17 bomb group skins: 91st, 303rd, 306th, 100th, 95th (2), 384th (2) and 401st BG. The career 324th BS now flies its 91st BG skin.
+
+1.6.17: AI B-17s no longer dogfight: they refuse orders to fight aircraft, weave gently when attacked out of formation and roll more slowly. B-17 wingmen follow the line the leader flew. Up to four B-17 boxes (40 aircraft) fly as one combat wing. 18 loading screens. Includes the unreleased 1.6.15 and 1.6.16 tests. Not flown before release.

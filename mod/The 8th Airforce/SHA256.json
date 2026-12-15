@@ -1,11 +1,11 @@
 {
  "CREDITS - VSM sounds.txt": "577db59e5643215c6ae84eb4657b25d912b4bd7eb1cba4bea56d3a64ed70beb8",
  "CREDITS.txt": "2af9b406aef01322fda1eeb9606ffce2fa9d193eefffb4d15a2c2360da77168b",
- "README - The 8th Airforce.txt": "0d87a5e457e3684ad296d28f1f447d50da035124347a5c94076fa701c66754d0",
+ "README - The 8th Airforce.txt": "978f6f899051e449b3188f022cb55ceb3c7e94310f4033f3f58dc98842f8e4e6",
  "bin/game/GBML.dll": "4adbada4ee79d02002ac7a59b82ad4c289536056b228be9b61a35dc47d375485",
  "bin/game/gbml.ini": "54dda76be4a8660fba6b60ad535fcd58524f312d5a1edb23a872b6cacebe79cd",
- "bin/game/gbml/bbai.dll": "8910485306d47e69f22b29b308fc535c4a039f34b97e667c8de23c03d93c49d7",
- "bin/game/gbml/bbai.ini": "98f85a1ef4f7b0ac27036cced7ede1321751e4078cbdc19f94b2a90e7de88b0b",
+ "bin/game/gbml/bbai.dll": "baed868bafb96fc19485ce529ab3c2ccd25bae8523a5eca6190786145401be3c",
+ "bin/game/gbml/bbai.ini": "98f0b1daff1e25baa7af40deab30fe98a4136d05a85e9b8ee04da29d00f78d9f",
  "bin/game/gbml/eighthhud.dll": "ccd037497a1f0228be00eb212813c9d8b5be57c66d4404353ea6dd2945f3dacb",
  "bin/game/gbml/eighthhud.ini": "28f587ead4c388ffb265325ea24eba87c6cd688962845f7816e48b8384d1fd3a",
  "bin/game/gbml/jhfm.dll": "786d6f0b611815744f754d7b8ba99674dbc817e50a787facecff44f5d663de0c",
@@ -801,6 +801,12 @@
  "data/swf/il2/eighthaf/loading/10.png": "23a2d70fabed871fdfa8c285221b647cb610c6f7fb0f2b5f0a4861caaf6c1186",
  "data/swf/il2/eighthaf/loading/11.png": "9eafbd7837e34408ab581c81157d2c643145d2cef9fde24b74b1020697786c06",
  "data/swf/il2/eighthaf/loading/12.png": "1c5883f707d965bbee8aa890d322001d32aae7a092b6f259dc76797c5f8f5a69",
+ "data/swf/il2/eighthaf/loading/13.png": "75e4df38c19d1c88234a524061981233c2d7405e2a2f43bc4f3c8e294b4cd9df",
+ "data/swf/il2/eighthaf/loading/14.png": "8f562155547887904425dbd1a31ad9610409aad01e79c85a54508dbc03c3f85a",
+ "data/swf/il2/eighthaf/loading/15.png": "f03247f68cc4d25fdf2f780d5b3f3f710640a3ab0d16b536bef3993b7023bd76",
+ "data/swf/il2/eighthaf/loading/16.png": "cec0c9b92c98ad94c938034bb37b6638a89f3767ddedb855c7017b3cbe265e56",
+ "data/swf/il2/eighthaf/loading/17.png": "5abbd8546a287461ba2909a090c9876894b70c6043f9fcdcf4f8d256e2eabf79",
+ "data/swf/il2/eighthaf/loading/18.png": "9f136cd48de20d99024271102fc518919046dc1a29605761ce15560dbfdeff8b",
  "data/swf/il2/eighthaf/logo_big.png": "cb3b97c65cc3280436636b73a21c2839ca22bdb0c0d8875dd0a91ad0130522de",
  "data/swf/il2/eighthaf/logo_menu.png": "cb3b97c65cc3280436636b73a21c2839ca22bdb0c0d8875dd0a91ad0130522de",
  "data/swf/il2/eighthaf/startup.png": "ed49f18e61119239b1d032b6b7d7fc1bfb8a05dd26b5aacf3b27d85dd0241849",
@@ -891,6 +897,6 @@
  "data/swf/il2/worldobjects/planes/pe2s35/skins/pe2s35_skin_07.dds": "df164a565339bd778de8b1b7e7c44e5ca8d10df3149529cf64ed89e5568520c7",
  "data/swf/il2/worldobjects/planes/pe2s35/skins/pe2s35_skin_08.dds": "df164a565339bd778de8b1b7e7c44e5ca8d10df3149529cf64ed89e5568520c7",
  "data/swf/il2/worldobjects/planes/pe2s35/skins/pe2s35_skin_09.dds": "df164a565339bd778de8b1b7e7c44e5ca8d10df3149529cf64ed89e5568520c7",
- "data/swf/interface.gfx": "f633d9f0e18febcc059cd58116168ae063e6c808cf2a7734a8f34ea9a4f83d50",
- "data/swf/preloader.gfx": "8643d0ea1f327549c5bfe0be30c2897f33b30a33db4f39532d6c7e996679bf4c"
+ "data/swf/interface.gfx": "4efeac711fd1deb2d06d8e86d8ff9288a5ee07ca8b43dcae0cc1eaa93cfaf6de",
+ "data/swf/preloader.gfx": "0443b0b1725d238d01aff0b542c98cb716ac9f192c2a03e4dbbe39cc8069258e"
 }

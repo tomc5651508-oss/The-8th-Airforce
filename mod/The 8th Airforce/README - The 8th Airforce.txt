@@ -1,4 +1,4 @@
-The 8th Airforce 1.6.14 - B-17E squadron for the Normandy and Bodenplatte careers
+The 8th Airforce 1.6.17 - B-17E squadron for the Normandy and Bodenplatte careers
 =======================================================================================
 
 PRIVATE BUILD. The B-17E exterior, cockpit, turret guns, crew seating and skins are the Jungle Hawks WT build
@@ -51,6 +51,15 @@ WHAT IT DOES
   - Fw 190s are no longer named Zero in the markers (Jungle Hawks was detected by mistake).
   1.6.11: Quick Mission Builder: up to 10 aircraft per flight (dogfight page, all four flights, all stock maps).
   Runway starts place at most 6 friendly aircraft per flight; air starts place all 10.
+  1.6.17: six more loading screens (18 in all).
+  1.6.17: AI B-17s do not dogfight any more. Out of formation and under attack they fly a wide gentle weave, and the AI
+  rolls them more slowly. Not flown yet. Settings: bbai.ini [Raid] heavy_evade, the evade_ lines and heavy_roll_limit.
+  1.6.16: up to four B-17 boxes fly as one combat wing: high box above and to the right, low box below and to the left,
+  a fourth box in trail. The leader holds formation speed until 12 km from the target. Not flown yet.
+  Settings: bbai.ini [Raid] wing_formation and the wing_ lines below it.
+  1.6.15: B-17 wingmen fly the line the leader flew, slightly delayed and offset back, up and to the side. The box no
+  longer swings with the leader's nose, and formation_side_sign is now +1 (from the game's code, not confirmed in flight; it also
+  swaps left and right in fighter pair formations). Fewer slot calculations; bbai_log.txt shows the AI time once a minute. Settings: bbai.ini [Raid] follow_trail, trail_smooth_m.
   1.6.14: bomb group skins: 9 new B-17 skins for the 91st, 303rd, 306th, 100th, 95th (2), 384th (2) and 401st Bomb
   Groups. The career 324th BS now flies its 91st BG skin.
   1.6.13: B-17 crew poses: the nose gunner kneels inside the nose with his hands on the gun (his legs were outside the
@@ -78,7 +87,7 @@ WHAT IT DOES
   1.6.11: pilot, copilot and nose crew wear the officer cap.
   1.6.11: Stonehouse's Dense Flak: heavier AAA fire, made by Stonehouse and used with permission (see CREDITS.txt).
   1.6.12: 8th AF logo and menu branding: title screen, loading screens and menus in 8th Airforce style (data\swf\il2\eighthaf):
-  logo on the main menu, B-17 boot screen, navy / red / white menu colours, and 12 loading
+  logo on the main menu, B-17 boot screen, navy / red / white menu colours, and 18 loading
   screens from B-17 flights (1.6.13: pictures with the logo, no text cards). gamesplash.gfx and preloader.gfx are new in the pack.
 - Dense flak by Stonehouse (used with his permission): gunner AI and heavy gun settings from Stonehouse's AAA mod.
 - Adds the PLAYER squadron "324th Bombardment Squadron" (id 103801, country USA) to two careers
