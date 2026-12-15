@@ -39,3 +39,10 @@ INSTALLER / LAUNCHER
 - Install page: a row for Pingu's Jungle Hawks launcher (Get / Start), the way SRS is handled.
 - Add-ons: Impact FX (single player only) and the optional HSD squadron skins with their credits.
 - Never loads with Jungle Hawks, the standalone Better BoX AI or the standalone Sound Rework: the 8th has its own.
+- Play turns the game's menu music setting on (interface_music = 1 in data\startup.cfg) every time The 8th Airforce
+  is loaded; the volume is left alone.
+- "More from Pingu" cards bottom right: they turn over every 5 seconds (page sound, off when muted), arrows flip
+  them by hand, they grow under the mouse, and a click opens the installer for that mod. The small Support Pingu
+  card beside them opens buymeacoffee.com/pingu565.
+- Launcher music: every MP3/WAV in art\music plays in turn; NEXT TRACK and MUTE AUDIO buttons.
+- Taskbar shows the cap icon instead of Python's.
