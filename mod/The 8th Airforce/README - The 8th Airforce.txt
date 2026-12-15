@@ -1,4 +1,4 @@
-The 8th Airforce 1.6.19 - B-17E squadron for the Normandy and Bodenplatte careers
+The 8th Airforce 1.6.20 - B-17E squadron for the Normandy and Bodenplatte careers
 =======================================================================================
 
 PRIVATE BUILD. The B-17E exterior, cockpit, turret guns, crew seating and skins are the Jungle Hawks WT build
@@ -51,6 +51,9 @@ WHAT IT DOES
   - Fw 190s are no longer named Zero in the markers (Jungle Hawks was detected by mistake).
   1.6.11: Quick Mission Builder: up to 10 aircraft per flight (dogfight page, all four flights, all stock maps).
   Runway starts place at most 6 friendly aircraft per flight; air starts place all 10.
+  1.6.20: new 8th Airforce logo: the 8th AF badge with blood stains, "th" painted in blood, and a USAAF and a
+  Luftwaffe officer cap beside "Pingu's". On the title screen, the main menu and all loading screens. 11 more
+  loading screens from B-17 flights (29 in all). Not seen in game before release.
   1.6.19: multiplayer: AI planes flown by the server now use this mod's AI, and server-flown B-17s the B-17 flight model.
   Before, the server used the stock AI and the Pe-2 flight model.
   - SERVER ADMINS: the server and every player must update together. Old and new versions do not match, and the
