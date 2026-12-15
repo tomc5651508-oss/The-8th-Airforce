@@ -1,0 +1,72 @@
+{
+  "note": "eighth = The 8th Airforce (release branch, folder 'The 8th Airforce'). clash_folders never load with it (it ships its own BBAI and sound rework). other_launcher = the Jungle Hawks launcher row on the Install page.",
+  "jsgme_url": "",
+  "jsgme_note": "empty on purpose: the launcher mounts mods with JSGME's own files, JSGME.exe is optional (jsgme.com no longer serves the download - do not link it)",
+  "components": [
+    {
+      "id": "eighth",
+      "group": "base",
+      "name": "The 8th Airforce - B-17",
+      "repo": "https://github.com/tomc5651508-oss/The-8th-Airforce",
+      "branch": "release",
+      "folders": [
+        "The 8th Airforce"
+      ]
+    },
+    {
+      "id": "vanilla_impactfx",
+      "group": "addon",
+      "name": "Pingu's Impact FX 2.5 - vanilla",
+      "repo": "https://github.com/tomc5651508-oss/JH-Vanilla-ImpactFX",
+      "branch": "release",
+      "folders": [
+        "Pingu's Impact FX 2.5 - vanilla"
+      ],
+      "note": "Optional, single player only. Mounted before The 8th Airforce; its plugin line is added to the mounted gbml.ini. Play Multiplayer refuses it (the 8th's online set has no other plugin folders).",
+      "tick_note": "Single player only: Play Multiplayer refuses any other folder with loader / plugin files."
+    },
+    {
+      "id": "addon_8th_hsd_skins",
+      "group": "addon",
+      "name": "8th Airforce: 54 HSD squadron skins",
+      "repo": "https://github.com/tomc5651508-oss/The-8th-Airforce",
+      "source": "release_assets",
+      "tag": "hsd-skins-1",
+      "folders": [
+        "The 8th Airforce - HSD Skins"
+      ],
+      "size": "0.85 GB",
+      "needs": "The 8th Airforce",
+      "note": "Optional. 0.85 GB download, 1.2 GB in MODS. Use it together with The 8th Airforce: tick both in Choose mods. If Jungle Hawks is loaded at the same time, the P-47 and P-51 skins also show on its Corsair and Wildcat.",
+      "tick_note": "Needs The 8th Airforce. With Jungle Hawks on too, P-47 and P-51 skins also show on its Corsair and Wildcat.",
+      "credits": "docs/HSD_SKINS_CREDITS.txt",
+      "credits_url": "https://hsd-online.net"
+    }
+  ],
+  "clash_folders": [
+    {
+      "folder": "Pingus Better BoX AI 2 - vanilla",
+      "reason": "The 8th Airforce already has its own Better BoX AI (bbai.dll) and gbml.ini"
+    },
+    {
+      "folder": "Pingu's vanilla AI + FX - loader list",
+      "reason": "its gbml.ini would replace The 8th Airforce's plugin list"
+    },
+    {
+      "folder": "Pingu's Sound Rework 2 - vanilla",
+      "reason": "The 8th Airforce already has the sound rework (91 of its 92 files are in the 8th)"
+    }
+  ],
+  "other_launcher": {
+    "name": "Pingu's Jungle Hawks launcher",
+    "repo": [
+      "tomc5651508-oss",
+      "Jungle-Hawks-v2.5"
+    ],
+    "branch": "release",
+    "entry": "jh_installer.pyw",
+    "shortcut": "Il2∶ Jungle Hawks",
+    "folder": "Jungle Hawks Launcher",
+    "url": "https://github.com/tomc5651508-oss/Jungle-Hawks-v2.5"
+  }
+}
