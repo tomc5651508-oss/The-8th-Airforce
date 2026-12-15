@@ -9,7 +9,7 @@ B-17E Flying Fortress squadron for the IL-2 Great Battles Normandy and Bodenplat
 - 1.6.2: tail and ball gunners sit inside the fuselage (same crew files as Jungle Hawks v2.6.17).
 - B-17E engine sounds (VSM v7.5 Wright R-1820) in a copy of the stock sound bank.
 - 22 nose art pictures as the 4th tactical-code character on both nose sides.
-- Dense flak by Stonehouse (used with his permission).
+- AAA / dense flak by Stonehouse (portions of the AAA mod, used with his permission): [AAA mod forum post](https://forum.il2-series.com/topic/441-mod-aaa-mod-and-mods-relating-to-aaa/).
 
 ## Install
 1. Download `The 8th Airforce <version>.zip` from Releases and unzip it anywhere.
